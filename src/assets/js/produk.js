@@ -232,6 +232,7 @@
     // Foto: ketuk untuk memperbesar atau mengecilkan. Saat diperbesar, seret untuk melihat bagian lain.
     // Ketuk di luar foto yang tampil (saat belum diperbesar) menutup tampilan.
     penuhImg.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return; // klik kanan atau tengah tidak memperbesar
       tarik = { x: e.clientX, y: e.clientY, px: geserX, py: geserY, geser: false };
       penuhImg.setPointerCapture(e.pointerId);
     });
