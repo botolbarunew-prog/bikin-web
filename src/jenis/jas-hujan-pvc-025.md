@@ -5,6 +5,7 @@ lini: jas-hujan-topi
 urutan: 1
 description: Jas hujan berbahan PVC ketebalan 0,25 mm.
 sizechart:
+  keterangan: Semua angka dalam cm, kecuali rekomendasi berat badan.
   catatan: Jas hujan ini dibuat longgar (Loose Fit). Pilih ukuran sesuai tubuh Anda, bukan ukuran pakaian biasa.
   kolom:
     - Panjang jaket
