@@ -14,7 +14,9 @@ module.exports = function (eleventyConfig) {
     const fs = require("fs");
     const path = require("path");
     const asli = fs.readFileSync("src/admin/config.yml", "utf8");
-    const lokal = asli.replace(
+    // Buang blok local_backend yang sudah ada (url ke :8082) agar tidak dobel dengan local_backend: true.
+    const tanpaLokal = asli.replace(/local_backend:\n {2}url: [^\n]*\n\n?/, "");
+    const lokal = tanpaLokal.replace(
       /backend:\n {2}name: turbo-github\n {2}turbo_site_id: [^\n]*\n {2}branch: main\n/,
       "local_backend: true\nbackend:\n  name: github\n  repo: lokal/bikin-web\n  branch: main\n"
     );

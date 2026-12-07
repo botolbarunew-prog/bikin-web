@@ -1,2 +1,6 @@
 _site/
 node_modules/
+CLAUDE.md
+.claude/
+jalankan-preview.bat
+catatan-*.md
