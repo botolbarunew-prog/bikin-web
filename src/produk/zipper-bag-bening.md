@@ -1,5 +1,6 @@
 ---
 title: Zipper Bag Bening
+seoJudul: Zipper Bag Bening 12×15 – 45×35 cm
 slug: zipper-bag-bening
 lini: grosir-botol
 jenis: kantong-plastik
@@ -12,12 +13,13 @@ spesifikasi:
     nilai: Plastik
   - label: Minimal pesanan
     nilai: 100 pcs
-foto: "/assets/placeholder/zipper-bag-bening-1.svg"
+foto: "/assets/uploads/zipper-bag-bening-1.png"
 galeri:
-  - "/assets/placeholder/zipper-bag-bening-1.svg"
-  - "/assets/placeholder/zipper-bag-bening-2.svg"
-  - "/assets/placeholder/zipper-bag-bening-3.svg"
-  - "/assets/placeholder/zipper-bag-bening-4.svg"
+  - "/assets/uploads/zipper-bag-bening-2.png"
+  - "/assets/uploads/zipper-bag-bening-3.png"
+  - "/assets/uploads/zipper-bag-bening-4.png"
+  - "/assets/uploads/zipper-bag-bening-5.png"
+  - "/assets/uploads/zipper-bag-bening-6.png"
 varian:
   - nama: Ukuran Portrait
     tampilan: teks

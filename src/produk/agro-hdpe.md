@@ -1,5 +1,6 @@
 ---
 title: Botol Agro HDPE
+seoJudul: Botol Agro HDPE 100 ml – 1 L
 slug: agro-hdpe
 lini: grosir-botol
 jenis: botol-plastik
@@ -8,12 +9,13 @@ spek: "HDPE · 100ml – 1L"
 spesifikasi:
   - label: Bahan
     nilai: HDPE (High-Density Polyethylene)
-foto: "/assets/placeholder/agro-hdpe-1.svg"
+foto: "/assets/uploads/agro-hdpe-1.png"
 galeri:
-  - "/assets/placeholder/agro-hdpe-1.svg"
-  - "/assets/placeholder/agro-hdpe-2.svg"
-  - "/assets/placeholder/agro-hdpe-3.svg"
-  - "/assets/placeholder/agro-hdpe-4.svg"
+  - "/assets/uploads/agro-hdpe-1.png"
+  - "/assets/uploads/agro-hdpe-2.png"
+  - "/assets/uploads/agro-hdpe-3.png"
+  - "/assets/uploads/agro-hdpe-4.png"
+  - "/assets/uploads/agro-hdpe-5.png"
 varian:
   - nama: Ukuran
     tampilan: teks
@@ -26,7 +28,7 @@ varian:
     tampilan: gambar
     opsi:
       - nama: putih
-        gambar: "/assets/placeholder/agro-hdpe-putih.svg"
+        gambar: "/assets/uploads/agro-hdpe-1.png"
       - nama: hitam
-        gambar: "/assets/placeholder/agro-hdpe-hitam.svg"
+        gambar: "/assets/uploads/agro-hdpe-2.png"
 ---

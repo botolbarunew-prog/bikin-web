@@ -1,5 +1,6 @@
 ---
 title: Jerigen Madu
+seoJudul: Jerigen Madu 500 ml – 1 L
 slug: jerigen-madu
 lini: grosir-botol
 jenis: botol-plastik
@@ -8,12 +9,11 @@ spek: "Jerigen plastik · 500ml – 1L"
 spesifikasi:
   - label: Bahan
     nilai: HDPE (High-Density Polyethylene)
-foto: "/assets/placeholder/jerigen-madu-1.svg"
+foto: "/assets/uploads/jerigen-madu-1.png"
 galeri:
-  - "/assets/placeholder/jerigen-madu-1.svg"
-  - "/assets/placeholder/jerigen-madu-2.svg"
-  - "/assets/placeholder/jerigen-madu-3.svg"
-  - "/assets/placeholder/jerigen-madu-4.svg"
+  - "/assets/uploads/jerigen-madu-1.png"
+  - "/assets/uploads/jerigen-madu-2.png"
+  - "/assets/uploads/jerigen-madu-3.png"
 varian:
   - nama: Ukuran
     tampilan: teks

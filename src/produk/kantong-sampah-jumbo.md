@@ -1,5 +1,6 @@
 ---
 title: Kantong Sampah Jumbo
+seoJudul: Kantong Sampah Jumbo 90 × 110 cm
 slug: kantong-sampah-jumbo
 lini: grosir-botol
 jenis: kantong-plastik
@@ -12,18 +13,18 @@ spesifikasi:
     nilai: Plastik
   - label: Dijual per
     nilai: Kilogram (1 kg)
-foto: "/assets/placeholder/kantong-sampah-jumbo-1.svg"
+foto: "/assets/uploads/kantong-sampah-jumbo-1.png"
 galeri:
-  - "/assets/placeholder/kantong-sampah-jumbo-1.svg"
-  - "/assets/placeholder/kantong-sampah-jumbo-2.svg"
-  - "/assets/placeholder/kantong-sampah-jumbo-3.svg"
-  - "/assets/placeholder/kantong-sampah-jumbo-4.svg"
+  - "/assets/uploads/kantong-sampah-jumbo-1.png"
+  - "/assets/uploads/kantong-sampah-jumbo-2.png"
+  - "/assets/uploads/kantong-sampah-jumbo-3.png"
+  - "/assets/uploads/kantong-sampah-jumbo-4.png"
 varian:
   - nama: Warna
     tampilan: gambar
     opsi:
       - nama: hitam
-        gambar: "/assets/placeholder/kantong-sampah-jumbo-hitam.svg"
+        gambar: "/assets/uploads/kantong-sampah-jumbo-4.png"
       - nama: orange
-        gambar: "/assets/placeholder/kantong-sampah-jumbo-orange.svg"
+        gambar: "/assets/uploads/kantong-sampah-jumbo-3.png"
 ---

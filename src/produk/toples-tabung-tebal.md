@@ -1,5 +1,6 @@
 ---
 title: Toples Tabung Tebal
+seoJudul: Toples Tabung Tebal 200 ml – 1300 ml
 slug: toples-tabung-tebal
 lini: grosir-botol
 jenis: toples
@@ -10,12 +11,11 @@ spesifikasi:
     nilai: PP (plastik)
   - label: Bentuk
     nilai: Tabung tebal
-foto: "/assets/placeholder/toples-tabung-tebal-1.svg"
+foto: "/assets/uploads/toples-tabung-tebal-1.png"
 galeri:
-  - "/assets/placeholder/toples-tabung-tebal-1.svg"
-  - "/assets/placeholder/toples-tabung-tebal-2.svg"
-  - "/assets/placeholder/toples-tabung-tebal-3.svg"
-  - "/assets/placeholder/toples-tabung-tebal-4.svg"
+  - "/assets/uploads/toples-tabung-tebal-1.png"
+  - "/assets/uploads/toples-tabung-tebal-2.png"
+  - "/assets/uploads/toples-tabung-tebal-3.png"
 varian:
   - nama: Ukuran
     tampilan: teks

@@ -9,12 +9,13 @@ spek: "Botol plastik · 150ml – 600ml"
 spesifikasi:
   - label: Bahan
     nilai: PET (plastik bening)
-foto: "/assets/placeholder/botol-cantik-1.svg"
+foto: "/assets/uploads/botol-cantik-1.png"
 galeri:
-  - "/assets/placeholder/botol-cantik-1.svg"
-  - "/assets/placeholder/botol-cantik-2.svg"
-  - "/assets/placeholder/botol-cantik-3.svg"
-  - "/assets/placeholder/botol-cantik-4.svg"
+  - "/assets/uploads/botol-cantik-2.png"
+  - "/assets/uploads/botol-cantik-3.png"
+  - "/assets/uploads/botol-cantik-4.png"
+  - "/assets/uploads/botol-cantik-5.png"
+  - "/assets/uploads/botol-cantik-6.png"
 varian:
   - nama: Ukuran
     tampilan: teks
@@ -26,7 +27,7 @@ varian:
     tampilan: gambar
     opsi:
       - nama: putih
-        gambar: "/assets/placeholder/botol-cantik-putih.svg"
+        gambar: "/assets/uploads/botol-cantik-6.png"
       - nama: hitam
-        gambar: "/assets/placeholder/botol-cantik-hitam.svg"
+        gambar: "/assets/uploads/botol-cantik-4.png"
 ---

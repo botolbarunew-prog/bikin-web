@@ -1,5 +1,6 @@
 ---
 title: Cup Starindo Datar 18 oz (8 gr)
+seoJudul: Cup Starindo Datar 18 oz, 8 gr
 slug: cup-datar-18oz-8gr
 lini: grosir-botol
 jenis: cup-custom
@@ -16,12 +17,11 @@ spesifikasi:
     nilai: Sablon 2 sisi (depan dan belakang)
   - label: Minimal pesanan
     nilai: Mulai 500 pcs
-foto: "/assets/placeholder/cup-datar-18oz-8gr-1.svg"
+foto: "/assets/uploads/cup-datar-18oz-8gr-1.png"
 galeri:
-  - "/assets/placeholder/cup-datar-18oz-8gr-1.svg"
-  - "/assets/placeholder/cup-datar-18oz-8gr-2.svg"
-  - "/assets/placeholder/cup-datar-18oz-8gr-3.svg"
-  - "/assets/placeholder/cup-datar-18oz-8gr-4.svg"
+  - "/assets/uploads/cup-datar-18oz-8gr-1.png"
+  - "/assets/uploads/cup-datar-18oz-8gr-2.png"
+  - "/assets/uploads/cup-datar-18oz-8gr-3.png"
 varian:
   - nama: Ukuran
     tampilan: teks

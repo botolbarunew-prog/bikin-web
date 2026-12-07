@@ -1,5 +1,6 @@
 ---
 title: Zipper Bag Buram (Doff)
+seoJudul: Zipper Bag Buram (Doff) 12×15 – 45×35 cm
 slug: zipper-bag-buram
 lini: grosir-botol
 jenis: kantong-plastik
@@ -12,12 +13,13 @@ spesifikasi:
     nilai: Plastik
   - label: Minimal pesanan
     nilai: 100 pcs
-foto: "/assets/placeholder/zipper-bag-buram-1.svg"
+foto: "/assets/uploads/zipper-bag-buram-1.png"
 galeri:
-  - "/assets/placeholder/zipper-bag-buram-1.svg"
-  - "/assets/placeholder/zipper-bag-buram-2.svg"
-  - "/assets/placeholder/zipper-bag-buram-3.svg"
-  - "/assets/placeholder/zipper-bag-buram-4.svg"
+  - "/assets/uploads/zipper-bag-buram-2.png"
+  - "/assets/uploads/zipper-bag-buram-3.png"
+  - "/assets/uploads/zipper-bag-buram-4.png"
+  - "/assets/uploads/zipper-bag-buram-5.png"
+  - "/assets/uploads/zipper-bag-buram-6.png"
 varian:
   - nama: Ukuran Portrait
     tampilan: teks

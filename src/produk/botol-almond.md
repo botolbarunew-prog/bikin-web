@@ -1,5 +1,6 @@
 ---
 title: Botol Almond
+seoJudul: Botol Almond 250 ml PET
 slug: botol-almond
 lini: grosir-botol
 jenis: botol-plastik
@@ -10,18 +11,18 @@ spesifikasi:
     nilai: PET (plastik bening)
   - label: Ukuran
     nilai: 250 ml
-foto: "/assets/placeholder/botol-almond-1.svg"
+foto: "/assets/uploads/botol-almond-1.png"
 galeri:
-  - "/assets/placeholder/botol-almond-1.svg"
-  - "/assets/placeholder/botol-almond-2.svg"
-  - "/assets/placeholder/botol-almond-3.svg"
-  - "/assets/placeholder/botol-almond-4.svg"
+  - "/assets/uploads/botol-almond-1.png"
+  - "/assets/uploads/botol-almond-2.png"
+  - "/assets/uploads/botol-almond-3.png"
+  - "/assets/uploads/botol-almond-4.png"
 varian:
   - nama: Tutup
     tampilan: gambar
     opsi:
       - nama: putih
-        gambar: "/assets/placeholder/botol-almond-putih.svg"
+        gambar: "/assets/uploads/botol-almond-2.png"
       - nama: hitam
-        gambar: "/assets/placeholder/botol-almond-hitam.svg"
+        gambar: "/assets/uploads/botol-almond-3.png"
 ---

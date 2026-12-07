@@ -1,5 +1,6 @@
 ---
 title: Toples Sambal
+seoJudul: Toples Sambal 150 gr – 350 gr
 slug: toples-sambal
 lini: grosir-botol
 jenis: toples
@@ -8,12 +9,11 @@ spek: "Toples plastik · 150gr – 350gr"
 spesifikasi:
   - label: Bahan
     nilai: PP (plastik)
-foto: "/assets/placeholder/toples-sambal-1.svg"
+foto: "/assets/uploads/toples-sambal-1.png"
 galeri:
-  - "/assets/placeholder/toples-sambal-1.svg"
-  - "/assets/placeholder/toples-sambal-2.svg"
-  - "/assets/placeholder/toples-sambal-3.svg"
-  - "/assets/placeholder/toples-sambal-4.svg"
+  - "/assets/uploads/toples-sambal-1.png"
+  - "/assets/uploads/toples-sambal-2.png"
+  - "/assets/uploads/toples-sambal-3.png"
 varian:
   - nama: Ukuran
     tampilan: teks

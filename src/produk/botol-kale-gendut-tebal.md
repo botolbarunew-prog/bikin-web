@@ -11,5 +11,9 @@ spesifikasi:
     nilai: 250 ml
   - label: Bentuk
     nilai: Gendut, dinding tebal
-foto: ""
+foto: "/assets/uploads/botol-kale-gendut-tebal-1.png"
+galeri:
+  - "/assets/uploads/botol-kale-gendut-tebal-1.png"
+  - "/assets/uploads/botol-kale-gendut-tebal-2.png"
+  - "/assets/uploads/botol-kale-gendut-tebal-3.png"
 ---

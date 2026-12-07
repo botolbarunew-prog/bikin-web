@@ -1,5 +1,6 @@
 ---
 title: Botol Juice / Jus / Jamu
+seoJudul: Botol Juice, Jus, Jamu 500 ml
 slug: botol-juice
 lini: grosir-botol
 jenis: botol-plastik
@@ -10,18 +11,18 @@ spesifikasi:
     nilai: PET (plastik bening)
   - label: Ukuran
     nilai: 500 ml
-foto: "/assets/placeholder/botol-juice-1.svg"
+foto: "/assets/uploads/botol-juice-1.png"
 galeri:
-  - "/assets/placeholder/botol-juice-1.svg"
-  - "/assets/placeholder/botol-juice-2.svg"
-  - "/assets/placeholder/botol-juice-3.svg"
-  - "/assets/placeholder/botol-juice-4.svg"
+  - "/assets/uploads/botol-juice-1.png"
+  - "/assets/uploads/botol-juice-2.png"
+  - "/assets/uploads/botol-juice-3.png"
+  - "/assets/uploads/botol-juice-4.png"
 varian:
   - nama: Tutup
     tampilan: gambar
     opsi:
       - nama: putih
-        gambar: "/assets/placeholder/botol-juice-putih.svg"
+        gambar: "/assets/uploads/botol-juice-3.png"
       - nama: hitam
-        gambar: "/assets/placeholder/botol-juice-hitam.svg"
+        gambar: "/assets/uploads/botol-juice-2.png"
 ---

@@ -1,5 +1,6 @@
 ---
 title: Toples Kue Bulat
+seoJudul: Toples Kue Bulat 250 gr – 500 gr
 slug: toples-kue-bulat
 lini: grosir-botol
 jenis: toples
@@ -10,12 +11,12 @@ spesifikasi:
     nilai: PP (plastik)
   - label: Bentuk
     nilai: Bulat bundar
-foto: "/assets/placeholder/toples-kue-bulat-1.svg"
+foto: "/assets/uploads/toples-kue-bulat-1.png"
 galeri:
-  - "/assets/placeholder/toples-kue-bulat-1.svg"
-  - "/assets/placeholder/toples-kue-bulat-2.svg"
-  - "/assets/placeholder/toples-kue-bulat-3.svg"
-  - "/assets/placeholder/toples-kue-bulat-4.svg"
+  - "/assets/uploads/toples-kue-bulat-1.png"
+  - "/assets/uploads/toples-kue-bulat-2.png"
+  - "/assets/uploads/toples-kue-bulat-3.png"
+  - "/assets/uploads/toples-kue-bulat-4.png"
 varian:
   - nama: Ukuran
     tampilan: teks

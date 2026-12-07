@@ -1,5 +1,6 @@
 ---
 title: Jas Hujan Setelan Baju Celana
+seoJudul: Jas Hujan Setelan Baju Celana PVC 0,25 mm
 slug: jas-hujan-setelan-baju-celana
 lini: jas-hujan-topi
 jenis: jas-hujan-pvc-025
