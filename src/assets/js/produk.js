@@ -270,6 +270,17 @@
       toggleZoom();
     });
 
+    // Roda mouse: tidak menggulung halaman di belakang. Saat diperbesar, roda menggeser foto.
+    penuh.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      if (!zoom) return;
+      var batasX = penuhArea.clientWidth / 2;
+      var batasY = penuhArea.clientHeight / 2;
+      geserX = Math.max(-batasX, Math.min(batasX, geserX - e.deltaX));
+      geserY = Math.max(-batasY, Math.min(batasY, geserY - e.deltaY));
+      terapkanZoom();
+    }, { passive: false });
+
     // Keyboard: Enter atau Spasi pada foto untuk memperbesar atau mengecilkan
     penuhImg.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
