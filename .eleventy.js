@@ -24,7 +24,7 @@ module.exports = function (eleventyConfig) {
   });
 
   // Foto upload (JPG/PNG) dibuat versi WebP saat build: lebar maksimal 1200px, kualitas 80.
-  // Foto asli tetap ada di situs sebagai cadangan. Fullscreen produk memakai foto asli (data-src).
+  // Foto asli tetap ada di situs sebagai cadangan. Fullscreen produk memakai foto asli (data-src), halaman memakai versi WebP.
   eleventyConfig.on("eleventy.after", async ({ dir }) => {
     const fs = require("fs");
     const path = require("path");
