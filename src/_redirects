@@ -5,3 +5,25 @@
 # Lini Grosir Botol (slug lama dengan Kebumen) dialihkan ke slug baru
 /grosir-botol-kebumen  /grosir-botol/  301
 /grosir-botol-kebumen/*  /grosir-botol/:splat  301
+
+# Pindah jenis lini Jas Hujan & Topi (2026-12-04): halaman produk
+/jas-hujan-topi/jas-hujan-anak/jas-hujan-anak-anak/  /jas-hujan-topi/jas-hujan-pvc-025/jas-hujan-anak-anak/  301
+/jas-hujan-topi/jas-hujan-setelan-rok/jas-hujan-setelan-rok/  /jas-hujan-topi/jas-hujan-pvc-025/jas-hujan-setelan-rok/  301
+/jas-hujan-topi/jas-hujan-gamis/jas-hujan-gamis/  /jas-hujan-topi/jas-hujan-pvc-025/jas-hujan-gamis/  301
+/jas-hujan-topi/jas-hujan-ponco/jas-hujan-ponco-kelelawar/  /jas-hujan-topi/jas-hujan-pvc-025/jas-hujan-ponco-kelelawar/  301
+/jas-hujan-topi/peci-songkok-mutz/peci-songkok-banser/  /jas-hujan-topi/topi-organisasi-instansi/peci-songkok-banser/  301
+/jas-hujan-topi/peci-songkok-mutz/topi-peci-mutz-biru-navy/  /jas-hujan-topi/topi-organisasi-instansi/topi-peci-mutz-biru-navy/  301
+/jas-hujan-topi/peci-songkok-mutz/topi-peci-mutz-hitam/  /jas-hujan-topi/topi-organisasi-instansi/topi-peci-mutz-hitam/  301
+/jas-hujan-topi/peci-songkok-mutz/topi-peci-mutz-pns-asn/  /jas-hujan-topi/topi-organisasi-instansi/topi-peci-mutz-pns-asn/  301
+/jas-hujan-topi/topi-drumband-mayoret/topi-drumband/  /jas-hujan-topi/topi-seragam-sekolah/topi-drumband/  301
+/jas-hujan-topi/topi-koboi-trucker/topi-koboi/  /jas-hujan-topi/aksesori/topi-koboi/  301
+/jas-hujan-topi/topi-koboi-trucker/topi-trucker/  /jas-hujan-topi/aksesori/topi-trucker/  301
+
+# Halaman jenis yang dinonaktifkan
+/jas-hujan-topi/jas-hujan-anak/  /jas-hujan-topi/jas-hujan-pvc-025/  301
+/jas-hujan-topi/jas-hujan-setelan-rok/  /jas-hujan-topi/jas-hujan-pvc-025/  301
+/jas-hujan-topi/jas-hujan-gamis/  /jas-hujan-topi/jas-hujan-pvc-025/  301
+/jas-hujan-topi/jas-hujan-ponco/  /jas-hujan-topi/jas-hujan-pvc-025/  301
+/jas-hujan-topi/peci-songkok-mutz/  /jas-hujan-topi/topi-organisasi-instansi/  301
+/jas-hujan-topi/topi-drumband-mayoret/  /jas-hujan-topi/topi-seragam-sekolah/  301
+/jas-hujan-topi/topi-koboi-trucker/  /jas-hujan-topi/aksesori/  301
