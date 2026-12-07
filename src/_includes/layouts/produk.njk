@@ -40,9 +40,11 @@ layout: layouts/base.njk
 
 {{ breadcrumb(navCrumbs, true) }}
 
-<div class="produk-layout">
+{# Susunan: kiri = galeri, deskripsi, spesifikasi. Kanan = judul, pilihan, WA (menempel saat digulir di layar lebar). #}
+<div class="produk-layout lini-{{ lini }}">
   <div class="produk-visual">
     <div class="galeri-produk" data-galeri>
+      <div class="slider-wrap">
       <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="Foto produk {{ title }}">
         {% for g in varian %}
           {% for o in g.opsi %}
@@ -67,6 +69,9 @@ layout: layouts/base.njk
           <figure class="slide">{{ gambar(null, title, spek) }}</figure>
         {% endif %}
       </div>
+      <button type="button" class="slider-panah kiri" data-slide-panah data-arah="-1" aria-label="Foto sebelumnya">&#8249;</button>
+      <button type="button" class="slider-panah kanan" data-slide-panah data-arah="1" aria-label="Foto berikutnya">&#8250;</button>
+      </div>
       <span class="penanda-angka" data-angka aria-live="polite"></span>
       <div class="titik-daftar" data-titik aria-hidden="true"></div>
       <div class="thumbs-wrap">
@@ -87,47 +92,74 @@ layout: layouts/base.njk
         <span class="penuh-angka" data-penuh-angka></span>
       </div>
     </dialog>
+  </div>
+
+  <aside class="order-box" aria-label="Pesan produk">
+    <span class="badge">{{ liniObj.data.title }}</span>
+    <h1>{{ title }}</h1>
 
     {% if varian and varian.length %}
       <form class="pilihan" id="pilihan-produk" aria-label="Pilihan {{ title }}">
         {% for g in varian %}
           {% set gi = loop.index %}
           <fieldset class="grup-pilihan">
-            <legend>{{ g.nama }}</legend>
+            <legend><span class="grup-nama">{{ g.nama }}:</span> <strong class="grup-hasil" data-hasil="{{ gi }}">{{ g.opsi[0].nama }}</strong></legend>
             <div class="opsi-daftar">
               {% for o in g.opsi %}
                 <input class="opsi-input" type="radio" id="g{{ gi }}-o{{ loop.index }}" name="grup-{{ gi }}" value="{{ o.nama }}" data-grup="{{ g.nama }}" data-index="{{ gi }}" data-gambar="{{ o.gambar or '' }}"{% if loop.first %} checked{% endif %}>
                 <label class="opsi-label" for="g{{ gi }}-o{{ loop.index }}">{{ o.nama }}</label>
               {% endfor %}
             </div>
+          {# Panduan ukuran: milik produk dulu, kalau tidak ada pakai milik jenis #}
+          {% set sc = sizechart or jenisObj.data.sizechart %}
+          {% if g.nama == "Ukuran" and sc %}
+            <button type="button" class="panduan-buka" data-panduan-buka aria-haspopup="dialog">Panduan ukuran</button>
+            <dialog class="panduan" data-panduan aria-labelledby="panduan-judul">
+              <div class="panduan-isi">
+                <div class="panduan-head">
+                  <h2 class="panduan-judul" id="panduan-judul">Panduan ukuran</h2>
+                  <button type="button" class="panduan-tutup" data-panduan-tutup aria-label="Tutup panduan ukuran">&times;</button>
+                </div>
+                <div class="panduan-tab" role="tablist" aria-label="Isi panduan ukuran">
+                  <button type="button" class="panduan-tab-btn aktif" role="tab" id="tab-tabel" aria-selected="true" aria-controls="panel-tabel" data-panduan-tab="tabel">Tabel ukuran</button>
+                  <button type="button" class="panduan-tab-btn" role="tab" id="tab-cara" aria-selected="false" aria-controls="panel-cara" tabindex="-1" data-panduan-tab="cara">Cara mengukur</button>
+                </div>
+                <div class="panduan-body">
+                  <div class="panduan-panel" id="panel-tabel" role="tabpanel" aria-labelledby="tab-tabel" data-panduan-panel="tabel">
+                    {# Ukuran turun ke bawah sebagai baris, bagian tubuh sebagai kolom #}
+                    <p class="panduan-keterangan">{{ sc.keterangan or "Semua angka dalam cm." }}</p>
+                    <div class="panduan-tabel-wrap">
+                      <table class="sizechart">
+                        {# Kolom rekomendasi berat badan (kalau ada, dan paling kanan) ditampilkan di bawah nama ukuran, bukan sebagai kolom sendiri #}
+                        {% set adaBerat = (sc.kolom | last).toLowerCase().indexOf("berat") >= 0 %}
+                        <thead>
+                          <tr><th scope="col">Ukuran</th>{% for k in sc.kolom %}{% if not (adaBerat and loop.last) %}<th scope="col">{{ k }}</th>{% endif %}{% endfor %}</tr>
+                        </thead>
+                        <tbody>
+                          {% for b in sc.baris %}
+                            <tr>
+                              <th scope="row">{{ b.ukuran }}{% if adaBerat %}<span class="ukuran-berat">({{ b.nilai[b.nilai.length - 1] }})</span>{% endif %}</th>
+                              {% for n in b.nilai %}{% if not (adaBerat and loop.last) %}<td>{{ n }}</td>{% endif %}{% endfor %}
+                            </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="panduan-catatan">{{ sc.catatan }}</p>
+                  </div>
+                  <div class="panduan-panel" id="panel-cara" role="tabpanel" aria-labelledby="tab-cara" data-panduan-panel="cara" hidden>
+                    <ul class="panduan-langkah">
+                      {% for c in sc.cara_ukur %}<li>{{ c }}</li>{% endfor %}
+                    </ul>
+                  </div>
+                  <a class="panduan-wa" href="https://wa.me/{{ nomor }}?text={{ ('Halo Admin, saya ingin tanya ukuran ' + title + ' di website.') | urlencode }}" target="_blank" rel="noopener">Masih ragu? Tanya ukuran via WA</a>
+                </div>
+              </div>
+            </dialog>
+          {% endif %}
           </fieldset>
         {% endfor %}
       </form>
-    {% endif %}
-
-    {% if spesifikasi and spesifikasi.length %}
-      <h2>Spesifikasi</h2>
-      <table class="spec">
-        <tbody>
-          {% for s in spesifikasi %}
-            <tr><th scope="row">{{ s.label }}</th><td>{{ s.nilai }}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    {% endif %}
-  </div>
-
-  <aside class="order-box" aria-label="Pesan produk">
-    <span class="badge">{{ liniObj.data.title }}</span>
-    <h1>{{ title }}</h1>
-    <p>{{ description }}</p>
-
-    {% if varian and varian.length %}
-      <p class="pilihan-terpilih">
-        {% for g in varian %}
-          <span class="pilihan-item"><span class="pilihan-label">{{ g.nama }}:</span> <strong data-hasil="{{ loop.index }}">{{ g.opsi[0].nama }}</strong></span>{% if not loop.last %}<span class="pilihan-pemisah" aria-hidden="true">&middot;</span>{% endif %}
-        {% endfor %}
-      </p>
     {% endif %}
 
     <a class="tombol-wa" id="tombol-pesan" href="https://wa.me/{{ nomor }}?text={{ (pesanDasar + ' Bisa info stok dan harga grosirnya?') | urlencode }}" target="_blank" rel="noopener" data-nomor="{{ nomor }}" data-pesan-dasar="{{ pesanDasar }}">Pesan via WhatsApp</a>
@@ -139,11 +171,26 @@ layout: layouts/base.njk
     </ul>
     <p class="catatan">Tanpa keranjang. Pesanan diproses langsung di WhatsApp.</p>
   </aside>
-</div>
 
-{% if content %}
-  <div class="prose">{{ content | safe }}</div>
-{% endif %}
+  <div class="produk-detail">
+    {% if spesifikasi and spesifikasi.length %}
+      <h2>Spesifikasi</h2>
+      <table class="spec">
+        <tbody>
+          {% for s in spesifikasi %}
+            <tr><th scope="row">{{ s.label }}</th><td>{{ s.nilai }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
+    {% if content %}
+      <div class="prose">{{ content | safe }}</div>
+    {% elif description %}
+      <p class="lead">{{ description }}</p>
+    {% endif %}
+  </div>
+</div>
 
 <section class="langkah" aria-labelledby="langkah-judul">
   <h2 id="langkah-judul">3 langkah mudah pemesanan</h2>

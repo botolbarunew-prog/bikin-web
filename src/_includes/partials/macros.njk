@@ -44,7 +44,7 @@
 
 {# Kartu produk: tepat 4 elemen (visual, badge lini, judul + panah, spesifikasi kunci). Tanpa tombol WA. #}
 {% macro kartuProduk(p, liniTitle) -%}
-<a class="kartu-produk" href="{{ p.url }}">
+<a class="kartu-produk lini-{{ p.data.lini }}" href="{{ p.url }}">
   <div class="foto">
     {{ gambar(p.data.foto, p.data.title, p.data.spek) }}
   </div>

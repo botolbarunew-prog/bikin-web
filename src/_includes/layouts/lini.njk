@@ -11,7 +11,7 @@ layout: layouts/base.njk
 {% include "partials/layanan.njk" %}
 {% else %}
 
-<div class="lini-hero">
+<div class="lini-hero lini-{{ slug }}">
   <div>
     <h1>{{ title }}</h1>
     {% if description %}<p class="lead">{{ description }}</p>{% endif %}
