@@ -3,6 +3,9 @@ backend:
   turbo_site_id: 24cb80a6-1699-4126-ad2a-0b6aa6527a3d
   branch: main
 
+local_backend:
+  url: http://localhost:8082/api/v1
+
 media_folder: "src/assets/uploads"
 public_folder: "/assets/uploads"
 
@@ -97,7 +100,7 @@ collections:
       - {label: "Kantong Plastik", field: jenis, pattern: "^kantong-plastik$"}
       - {label: "Jas Hujan PVC 0.25", field: jenis, pattern: "^jas-hujan-pvc-025$"}
       - {label: "Jas Hujan PVC 0.18", field: jenis, pattern: "^jas-hujan-pvc-018$"}
-      - {label: "Jas Hujan Taslan", field: jenis, pattern: "^jas-hujan-taslan$"}
+      - {label: "Jas Hujan Custom", field: jenis, pattern: "^jas-hujan-custom$"}
       - {label: "Topi Pramuka", field: jenis, pattern: "^topi-pramuka$"}
       - {label: "Topi Organisasi & Instansi", field: jenis, pattern: "^topi-organisasi-instansi$"}
       - {label: "Topi & Seragam Sekolah", field: jenis, pattern: "^topi-seragam-sekolah$"}
