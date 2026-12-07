@@ -1824,15 +1824,59 @@ button,
 /* ---------- 11. Halaman produk ---------- */
 .produk-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-6);
   align-items: start;
 }
+
+.produk-layout > * { min-width: 0; }
 
 .produk-visual .foto {
   aspect-ratio: 1 / 1;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   overflow: hidden;
+}
+
+/* Warna per lini: aksen untuk teks badge, latar untuk badge dan belakang foto. Nilai disetujui 2026-10-27. */
+.lini-grosir-botol { --lini-aksen: #1E3A8A; --lini-latar: #E8EEF9; }
+.lini-gizi-prima { --lini-aksen: #CB0000; --lini-latar: #FBE9E9; }
+.lini-jas-hujan-topi { --lini-aksen: #0F766E; --lini-latar: #E6F4F2; }
+.lini-digital-marketing { --lini-aksen: #112240; --lini-latar: #EAEEF4; }
+
+.lini-grosir-botol .badge,
+.lini-gizi-prima .badge,
+.lini-jas-hujan-topi .badge,
+.lini-digital-marketing .badge {
+  background: var(--lini-latar);
+  color: var(--lini-aksen);
+}
+
+.lini-grosir-botol .foto,
+.lini-gizi-prima .foto,
+.lini-jas-hujan-topi .foto,
+.lini-digital-marketing .foto {
+  background: var(--lini-latar);
+}
+
+/* Area galeri di halaman produk ikut berwarna lini */
+.lini-grosir-botol .slider,
+.lini-gizi-prima .slider,
+.lini-jas-hujan-topi .slider,
+.lini-digital-marketing .slider,
+.lini-grosir-botol .slide,
+.lini-gizi-prima .slide,
+.lini-jas-hujan-topi .slide,
+.lini-digital-marketing .slide {
+  background: var(--lini-latar);
+}
+
+/* Placeholder tidak menutupi latar lini di belakangnya */
+.lini-grosir-botol .placeholder,
+.lini-gizi-prima .placeholder,
+.lini-jas-hujan-topi .placeholder,
+.lini-digital-marketing .placeholder {
+  background: transparent;
 }
 
 .produk-visual .foto img { width: 100%; height: 100%; object-fit: cover; }
@@ -1858,9 +1902,11 @@ button,
 .grup-pilihan legend {
   padding: 0;
   margin-bottom: var(--sp-2);
-  font-weight: 700;
-  color: var(--navy-900);
+  font-weight: 400;
+  color: var(--text-muted);
 }
+
+.grup-pilihan .grup-hasil { font-weight: 400; color: var(--text-body); }
 
 .opsi-daftar {
   position: relative;
@@ -2193,7 +2239,43 @@ button,
 
 .galeri-panah:hover { background: var(--placeholder); }
 
+/* Panah di foto besar: selalu terlihat (tidak menunggu hover) supaya jelas ada foto lain */
+.slider-wrap { position: relative; }
+
+.slider-panah {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--putih);
+  border-radius: var(--radius-ui);
+  background: rgba(10, 25, 47, 0.6);
+  color: var(--putih);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s var(--ease), transform .15s var(--ease);
+}
+
+.slider-panah[hidden] { display: none; }
+.slider-panah.kiri { left: var(--sp-2); }
+.slider-panah.kanan { right: var(--sp-2); }
+.slider-panah:hover { background: rgba(10, 25, 47, 0.85); }
+.slider-panah:active { transform: translateY(-50%) scale(0.98); }
+
+.slider-panah:focus-visible {
+  outline: 2px solid var(--yellow-accent);
+  outline-offset: 2px;
+}
+
 /* Satu foto: semua kontrol disembunyikan */
+.galeri-produk.satu .slider-panah,
 .galeri-produk.satu .titik-daftar,
 .galeri-produk.satu .penanda-angka,
 .galeri-produk.satu .thumbs-wrap { display: none; }
@@ -2207,6 +2289,230 @@ button,
   .thumbs-wrap { display: flex; }
   .titik-daftar { display: none; }
 }
+
+/* Panduan ukuran (sizechart): tautan teks biasa yang membuka laci dari sisi kanan */
+.panduan-buka {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #1E3A8A;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panduan-buka:hover { color: #0A192F; }
+.panduan-buka:focus-visible,
+.panduan-tutup:focus-visible,
+.panduan-wa:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+/* Popup di tengah layar. Ukurannya cukup lebar untuk tabel dengan banyak kolom. */
+.panduan {
+  margin: auto;
+  padding: 0;
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 48px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  color: var(--text-body);
+  overflow: hidden;
+}
+
+/* Kunci gulir halaman di belakang popup */
+html.panduan-terbuka { overflow: hidden; }
+
+.panduan-body { overscroll-behavior: contain; }
+
+.panduan::backdrop {
+  background: rgba(10, 25, 47, 0.4);
+}
+
+.panduan-isi {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 48px);
+}
+
+/* Tab: Tabel ukuran dan Cara mengukur. Garis bawah kuning untuk tab aktif. */
+.panduan-tab {
+  display: flex;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panduan-tab-btn {
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panduan-tab-btn:hover { color: var(--navy-900); }
+.panduan-tab-btn.aktif { color: var(--navy-900); border-bottom-color: #FACC15; }
+
+.panduan-tab-btn:focus-visible {
+  outline: 2px solid #F59E0B;
+  outline-offset: 2px;
+}
+
+.panduan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panduan-judul {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.panduan-tutup {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--navy-900);
+  cursor: pointer;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panduan-tutup:hover { color: #1E3A8A; }
+.panduan-tutup:active { transform: scale(0.98); }
+
+.panduan-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-4);
+}
+
+.panduan-panel[hidden] { display: none; }
+
+.panduan-cara {
+  margin: 0 0 var(--sp-2);
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.panduan-langkah {
+  margin: 0 0 var(--sp-4);
+  padding-left: 24px;
+  font-size: .875rem;
+  color: var(--text-body);
+}
+
+.panduan-langkah li { margin-bottom: var(--sp-1); }
+
+.panduan-tabel-wrap { overflow-x: auto; }
+
+.panduan-keterangan {
+  margin: 0 0 var(--sp-3);
+  font-size: .8125rem;
+  color: var(--text-muted);
+}
+
+/* Judul dan isi selalu satu baris. Lebar tabel mengikuti isinya; di layar sempit tabel digeser ke samping. */
+.sizechart {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+}
+
+.sizechart caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--sp-2);
+  font-family: var(--font-ui);
+  font-size: .8125rem;
+  color: var(--text-muted);
+}
+
+.sizechart th,
+.sizechart td {
+  padding: var(--sp-2);
+  text-align: center;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Kolom Ukuran rata kiri, karena isinya nama ukuran dan berat badan */
+.sizechart th[scope="row"],
+.sizechart thead th:first-child { text-align: left; }
+
+.sizechart th,
+.sizechart td { white-space: nowrap; }
+
+/* Kolom Ukuran tetap di kiri saat tabel digeser ke samping */
+.sizechart thead th:first-child,
+.sizechart tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.sizechart thead th:first-child { background: var(--border-subtle); }
+.sizechart thead th:first-child,
+.sizechart tbody th[scope="row"] { border-right: 1px solid var(--border-subtle); }
+.sizechart tbody th[scope="row"] { background: inherit; }
+.sizechart .ukuran-berat { display: inline; margin-left: var(--sp-2); font-size: .75rem; font-weight: 400; color: var(--text-muted); }
+
+/* Variasi tabel: judul berwarna, baris berselang putih dan abu */
+.sizechart thead th { background: var(--border-subtle); color: var(--navy-900); font-family: var(--font-ui); font-size: .8125rem; font-weight: 400; }
+.sizechart tbody tr { background: var(--bg-surface); }
+.sizechart tbody tr:nth-child(even) { background: var(--bg-canvas); }
+
+.panduan-catatan {
+  margin: var(--sp-3) 0;
+  font-size: .8125rem;
+  color: var(--text-muted);
+}
+
+.panduan-wa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 1.5px solid #0A192F;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #0A192F;
+  text-decoration: none;
+  transition: border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panduan-wa:hover { border-color: #1E3A8A; color: #1E3A8A; }
 
 .spec {
   width: 100%;
@@ -2583,8 +2889,11 @@ html.menu-lebar .site-header .bar { min-height: 72px; }
   .footer-grid { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--sp-8); }
   .footer-pembeli { justify-self: end; }
 
+  /* Galeri kiri atas, deskripsi dan spesifikasi kiri bawah, kanan (pilihan + WA) menempel sampai bawah layout */
   .produk-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-7); }
-  .order-box { position: sticky; top: 88px; }
+  .produk-visual { grid-column: 1; grid-row: 1; }
+  .produk-detail { grid-column: 1; grid-row: 2; }
+  .order-box { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 88px; }
 
   .artikel-layout { grid-template-columns: minmax(0, 680px) 320px; justify-content: space-between; gap: var(--sp-8); }
   .artikel-aside { position: sticky; top: 88px; }
