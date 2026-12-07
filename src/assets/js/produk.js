@@ -90,6 +90,7 @@
       }
     }
     if (angka) angka.textContent = (i + 1) + " / " + jumlah;
+    perbaruiPanahSlide();
   }
 
   function ke(i) {
@@ -131,6 +132,22 @@
       ke(Math.min(Math.max(aktif + arah, 0), jumlah - 1));
     });
   });
+
+  // Panah di foto besar: muncul jika foto lebih dari satu, sembunyi di ujung deretan
+  var panahSlide = galeri.querySelectorAll("[data-slide-panah]");
+  panahSlide.forEach(function (tombol) {
+    tombol.addEventListener("click", function () {
+      var arah = parseInt(tombol.getAttribute("data-arah"), 10);
+      ke(Math.min(Math.max(aktif + arah, 0), jumlah - 1));
+    });
+  });
+
+  function perbaruiPanahSlide() {
+    panahSlide.forEach(function (tombol) {
+      var arah = parseInt(tombol.getAttribute("data-arah"), 10);
+      tombol.hidden = (arah < 0 && aktif <= 0) || (arah > 0 && aktif >= jumlah - 1);
+    });
+  }
 
   tandai(0);
 
@@ -276,6 +293,7 @@
 
   // Pilihan produk: ringkasan, foto, dan pesan WhatsApp
   var form = document.getElementById("pilihan-produk");
+
   var tombolPesan = document.getElementById("tombol-pesan");
   if (!tombolPesan) return;
 
@@ -316,4 +334,51 @@
 
   if (form) form.addEventListener("change", function () { perbarui(true); });
   perbarui(false);
+})();
+
+// Panduan ukuran: popup di tengah, berisi dua tab (tabel ukuran dan cara mengukur).
+// Ditutup dengan tombol X, Esc, atau ketuk area di luar popup.
+(function () {
+  var panduan = document.querySelector("[data-panduan]");
+  if (!panduan) return;
+
+  var pemicu = document.querySelector("[data-panduan-buka]");
+  var tutup = panduan.querySelector("[data-panduan-tutup]");
+  var tabs = panduan.querySelectorAll("[data-panduan-tab]");
+  var panels = panduan.querySelectorAll("[data-panduan-panel]");
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var kunci = tab.getAttribute("data-panduan-tab");
+      tabs.forEach(function (t) {
+        var aktif = t === tab;
+        t.classList.toggle("aktif", aktif);
+        t.setAttribute("aria-selected", aktif ? "true" : "false");
+        t.tabIndex = aktif ? 0 : -1;
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-panduan-panel") !== kunci;
+      });
+    });
+  });
+
+  if (pemicu) {
+    pemicu.addEventListener("click", function () {
+      if (!panduan.open) panduan.showModal();
+      // Halaman di belakang tidak ikut digulir selama laci terbuka
+      document.documentElement.classList.add("panduan-terbuka");
+    });
+  }
+  if (tutup) tutup.addEventListener("click", function () { panduan.close(); });
+
+  // Ketuk area gelap di luar laci (dialog itu sendiri, bukan isinya)
+  panduan.addEventListener("click", function (e) {
+    if (e.target === panduan) panduan.close();
+  });
+
+  // Setelah ditutup (X, Esc, atau ketuk di luar): buka kunci gulir, kembalikan fokus ke pemicu
+  panduan.addEventListener("close", function () {
+    document.documentElement.classList.remove("panduan-terbuka");
+    if (pemicu) pemicu.focus();
+  });
 })();
