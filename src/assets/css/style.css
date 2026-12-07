@@ -2038,6 +2038,7 @@ button,
   margin: 0;
   padding: 0;
   border: 0;
+  overflow: hidden; /* roda mouse tidak menggulung dialog saat foto diperbesar */
   background: var(--navy-900);
   color: var(--putih);
 }
@@ -2055,6 +2056,7 @@ button,
   position: absolute;
   inset: 0;
   padding: 72px 8px 64px;
+  overflow: hidden; /* foto yang diperbesar dipotong di tepi area, bukan memicu scroll */
 }
 
 /* Foto diletakkan di tengah area dan dibesarkan sebanyak mungkin tanpa terpotong */
@@ -2283,11 +2285,12 @@ button,
 /* Foto 4 atau kurang: panah thumbnail tidak perlu */
 .galeri-produk.tanpa-panah .galeri-panah { display: none; }
 
-/* Desktop: thumbnail tampil, titik disembunyikan, lebar slide penuh */
+/* Desktop: thumbnail tampil (dengan panahnya), panah di foto besar dan titik disembunyikan, lebar slide penuh */
 @media (min-width: 900px) {
   .slide { flex-basis: 100%; }
   .thumbs-wrap { display: flex; }
   .titik-daftar { display: none; }
+  .slider-panah { display: none; }
 }
 
 /* Panduan ukuran (sizechart): tautan teks biasa yang membuka laci dari sisi kanan */
