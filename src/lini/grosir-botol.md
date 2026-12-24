@@ -5,5 +5,38 @@ urutan: 1
 description: Grosir botol plastik, toples tabung kue lebaran, cup custom, dan zipper bag plastik.
 pesanWa: Halo, saya ingin tanya tentang produk Grosir Botol.
 status: aktif
+areaCatatan: Pengiriman utama dari Kebumen. Untuk rute tertentu atau luar Jawa, pesanan dapat dikirim langsung dari gudang mitra (misalnya Jakarta) agar ongkos kirim lebih hemat — dikonfirmasi saat pemesanan via WhatsApp.
+areaGrup:
+  - wilayah: Jawa
+    daftar: "Jawa Barat, Jawa Tengah (khususnya Jawa bagian selatan), Jawa Timur, Banten, DKI Jakarta, DI Yogyakarta"
+  - wilayah: Sumatra
+    daftar: "Riau, Sumatera Utara, Sumatera Selatan, Jambi, Lampung (termasuk Lampung Timur)"
+  - wilayah: Bali & Nusa Tenggara
+    daftar: "Bali dan sekitarnya, Nusa Tenggara Barat (NTB)"
+  - wilayah: Kalimantan
+    daftar: "Kalimantan Barat, Kalimantan Timur"
+  - wilayah: Sulawesi
+    daftar: "Sulawesi Tenggara, Sulawesi Tengah, Sulawesi Utara, Gorontalo"
+areaServed:
+  - Jawa Barat
+  - Jawa Tengah
+  - Jawa Timur
+  - Banten
+  - DKI Jakarta
+  - DI Yogyakarta
+  - Bali
+  - Riau
+  - Jambi
+  - Kalimantan Barat
+  - Sumatera Utara
+  - Sumatera Selatan
+  - Nusa Tenggara Barat
+  - Kalimantan Timur
+  - Sulawesi Tenggara
+  - Sulawesi Tengah
+  - Sulawesi Utara
+  - Gorontalo
+  - Lampung
+  - Lampung Timur
 ---
 Lini ini menyediakan produk berbahan plastik untuk kebutuhan grosir dan custom.

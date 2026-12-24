@@ -1,0 +1,52 @@
+{# Bar filter katalog bersama untuk /katalog/, halaman Lini, dan halaman Jenis.
+   Memakai link asli <a> ke halaman masing-masing agar SEO dan navigasi seamless.
+   Variabel yang diharapkan di context: liniAktif (slug atau ""), jenisAktif (slug atau ""). #}
+{% set liniProdukList = [] %}
+{% for l in collections.lini %}
+  {% if l.data.tampilan != "layanan" %}
+    {% set _ = liniProdukList.push(l) %}
+  {% endif %}
+{% endfor %}
+
+<div class="katalog-bar" data-katalog-bar data-lini="{{ liniAktif or '' }}" data-jenis="{{ jenisAktif or '' }}">
+  <div class="katalog-cari-baris">
+    <div class="katalog-cari-wrap">
+      <label class="sr-only" for="katalog-cari">Cari produk</label>
+      <input id="katalog-cari" class="katalog-cari-input" type="search" placeholder="{% if liniAktif %}Cari di halaman ini...{% else %}Cari produk atau spesifikasi...{% endif %}" autocomplete="off" data-katalog-cari>
+    </div>
+    <div class="katalog-meta">
+      <span class="katalog-info" data-katalog-info aria-live="polite"></span>
+      <button type="button" class="katalog-reset" data-katalog-reset hidden>Reset</button>
+    </div>
+  </div>
+
+  <nav class="katalog-tabs" aria-label="Filter lini usaha">
+    <a class="katalog-tab" href="/katalog/"{% if not liniAktif %} aria-current="page"{% endif %}>
+      Semua <span class="katalog-count">{{ collections.produk.length }}</span>
+    </a>
+    {% for l in liniProdukList %}
+      {% set jmlLini = (collections.produk | where("data.lini", l.data.slug)).length %}
+      <a class="katalog-tab" href="{{ l.url }}"{% if liniAktif == l.data.slug %} aria-current="page"{% endif %}>
+        {{ l.data.title }} <span class="katalog-count">{{ jmlLini }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  {% if liniAktif %}
+    {% set liniObjAktif = collections.lini | find("data.slug", liniAktif) %}
+    {% set jenisDalamLini = collections.jenis | where("data.lini", liniAktif) %}
+    {% if jenisDalamLini.length %}
+      <nav class="katalog-chips" aria-label="Filter jenis produk {{ liniObjAktif.data.title }}">
+        <a class="katalog-chip" href="{{ liniObjAktif.url }}"{% if not jenisAktif %} aria-current="page"{% endif %}>
+          Semua {{ liniObjAktif.data.title }}
+        </a>
+        {% for j in jenisDalamLini %}
+          {% set jmlJenis = (collections.produk | where("data.jenis", j.data.slug)).length %}
+          <a class="katalog-chip" href="{{ j.url }}"{% if jenisAktif == j.data.slug %} aria-current="page"{% endif %}>
+            {{ j.data.title }} <span class="katalog-count">{{ jmlJenis }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</div>

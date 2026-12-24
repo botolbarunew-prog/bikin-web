@@ -8,11 +8,60 @@ permalink: /artikel/
 
 {{ breadcrumb([{"name": "Beranda", "url": "/"}, {"name": "Artikel", "url": "/artikel/"}]) }}
 
-<h1>Artikel dan Panduan</h1>
-<p class="lead">Panduan singkat untuk membantu Anda memilih produk dengan lebih yakin.</p>
+<header class="katalog-head">
+  <h1>Artikel dan Panduan</h1>
+  <p class="lead">Panduan singkat untuk membantu Anda memilih produk dengan lebih yakin.</p>
+</header>
 
-<div class="grid">
-  {% for a in collections.artikel %}
-    {{ kartuArtikel(a) }}
-  {% endfor %}
+<div class="artikel-hub" data-artikel-app>
+  <div class="katalog-search-row">
+    <div class="katalog-cari-wrap">
+      <svg class="katalog-cari-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <label class="sr-only" for="artikel-cari">Cari artikel</label>
+      <input id="artikel-cari" class="katalog-cari-input" type="search" placeholder="Cari judul atau topik artikel..." autocomplete="off" data-artikel-cari>
+    </div>
+    <div class="katalog-meta">
+      <span class="katalog-info" data-artikel-info aria-live="polite"></span>
+    </div>
+  </div>
+
+  <nav class="artikel-tabs" aria-label="Filter topik artikel">
+    <button type="button" class="artikel-tab aktif" data-artikel-lini="">Semua <span class="katalog-count">{{ collections.artikel.length }}</span></button>
+    {% for l in collections.lini %}
+      {% set jml = (collections.artikel | where("data.lini", l.data.slug)).length %}
+      {% if jml > 0 %}
+        <button type="button" class="artikel-tab" data-artikel-lini="{{ l.data.slug }}">{{ l.data.title }} <span class="katalog-count">{{ jml }}</span></button>
+      {% endif %}
+    {% endfor %}
+    {% set jmlUmum = (collections.artikel | where("data.lintas", true)).length %}
+    {% if jmlUmum > 0 %}
+      <button type="button" class="artikel-tab" data-artikel-lini="__umum">Umum <span class="katalog-count">{{ jmlUmum }}</span></button>
+    {% endif %}
+  </nav>
+
+  <div class="katalog-toolbar" data-artikel-toolbar hidden>
+    <span class="katalog-aktif-label" data-artikel-aktif></span>
+  </div>
+
+  <div class="grid artikel-grid" data-artikel-grid>
+    {% for a in collections.artikel %}
+      <div class="artikel-item" data-item-lini="{% if a.data.lintas or not a.data.lini %}__umum{% else %}{{ a.data.lini }}{% endif %}">
+        {{ kartuArtikel(a) }}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="katalog-kosong" data-artikel-kosong hidden>
+    <p>Tidak ada artikel yang cocok dengan pencarian Anda.</p>
+    <div class="katalog-kosong-aksi">
+      <button type="button" class="tombol-outline" data-artikel-reset>Reset pencarian</button>
+    </div>
+  </div>
+
+  <nav class="katalog-paginasi" aria-label="Halaman artikel" data-artikel-paginasi hidden></nav>
 </div>
+
+<script src="/assets/js/artikel.js" defer></script>

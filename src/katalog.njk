@@ -1,19 +1,110 @@
 ---
 layout: layouts/base.njk
 title: Katalog Produk
-description: Katalog produk Laju Official, dikelompokkan per unit bisnis.
+description: Katalog produk Laju Official, lengkap dengan filter lini usaha, jenis produk, dan pencarian.
 permalink: /katalog/
 ---
 {% from "partials/macros.njk" import kartuProduk, breadcrumb %}
+{% set liniProdukList = [] %}
+{% for l in collections.lini %}
+  {% if l.data.tampilan != "layanan" %}
+    {% set _ = liniProdukList.push(l) %}
+  {% endif %}
+{% endfor %}
 
 {{ breadcrumb([{"name": "Beranda", "url": "/"}, {"name": "Katalog Produk", "url": "/katalog/"}]) }}
 
-<h1>Katalog Produk</h1>
-<p class="lead">Semua produk dari unit bisnis kami. Pilih produk untuk melihat spesifikasi dan memesan lewat WhatsApp.</p>
+<header class="katalog-head">
+  <h1>Katalog Produk</h1>
+  <p class="lead">Semua produk dari unit bisnis kami. Pilih kategori di filter, lalu klik produk untuk melihat spesifikasi dan memesan lewat WhatsApp.</p>
+</header>
 
-<div class="grid">
-  {% for p in collections.produk %}
-    {% set liniProduk = collections.lini | find("data.slug", p.data.lini) %}
-    {{ kartuProduk(p, liniProduk.data.title) }}
-  {% endfor %}
+<div class="katalog-layout" data-katalog-app>
+  <aside class="katalog-sidebar" aria-label="Filter kategori produk">
+    <button type="button" class="katalog-filter-toggle" data-katalog-toggle aria-expanded="false" aria-controls="katalog-panel-filter">
+      Filter kategori <span class="katalog-filter-badge" data-katalog-badge hidden></span>
+    </button>
+
+    <div class="katalog-filter-panel" id="katalog-panel-filter" data-katalog-panel>
+      <nav class="katalog-tree" aria-label="Lini dan jenis produk">
+        <button type="button" class="kt-lini aktif" data-filter-lini="" data-filter-jenis="">
+          <span>Semua Produk</span>
+          <span class="katalog-count">{{ collections.produk.length }}</span>
+        </button>
+
+        {% for l in liniProdukList %}
+          {% set jmlLini = (collections.produk | where("data.lini", l.data.slug)).length %}
+          {% set jenisDalamLini = collections.jenis | where("data.lini", l.data.slug) %}
+          <div class="kt-group" data-kt-group="{{ l.data.slug }}">
+            <button type="button" class="kt-lini" data-accordion-toggle="{{ l.data.slug }}" aria-expanded="false" aria-controls="kt-list-{{ l.data.slug }}">
+              <span class="kt-lini-label">{{ l.data.title }}</span>
+              <span class="kt-lini-right">
+                <span class="katalog-count">{{ jmlLini }}</span>
+                <span class="kt-chevron" aria-hidden="true"></span>
+              </span>
+            </button>
+            <ul class="kt-jenis-list" id="kt-list-{{ l.data.slug }}">
+              <li>
+                <button type="button" class="kt-jenis kt-semua-lini" data-filter-lini="{{ l.data.slug }}" data-filter-jenis="">
+                  <span>Semua</span>
+                  <span class="katalog-count">{{ jmlLini }}</span>
+                </button>
+              </li>
+              {% for j in jenisDalamLini %}
+                {% set jmlJenis = (collections.produk | where("data.jenis", j.data.slug)).length %}
+                <li>
+                  <button type="button" class="kt-jenis" data-filter-lini="{{ l.data.slug }}" data-filter-jenis="{{ j.data.slug }}">
+                    <span>{{ j.data.title }}</span>
+                    <span class="katalog-count">{{ jmlJenis }}</span>
+                  </button>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </nav>
+    </div>
+  </aside>
+
+  <div class="katalog-main">
+    <div class="katalog-search-row">
+      <div class="katalog-cari-wrap">
+        <svg class="katalog-cari-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-3.5-3.5"/>
+        </svg>
+        <label class="sr-only" for="katalog-cari">Cari produk</label>
+        <input id="katalog-cari" class="katalog-cari-input" type="search" placeholder="Cari nama produk atau spesifikasi..." autocomplete="off" data-katalog-cari>
+      </div>
+      <div class="katalog-meta">
+        <span class="katalog-info" data-katalog-info aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="katalog-toolbar" data-katalog-toolbar hidden>
+      <div class="katalog-chips-aktif" data-katalog-aktif></div>
+      <button type="button" class="katalog-reset" data-katalog-reset hidden>Reset semua</button>
+    </div>
+
+    <div class="grid katalog-grid" data-katalog-grid>
+      {% for p in collections.produk %}
+        {% set liniProduk = collections.lini | find("data.slug", p.data.lini) %}
+        <div class="katalog-item" data-item-lini="{{ p.data.lini }}" data-item-jenis="{{ p.data.jenis }}">
+          {{ kartuProduk(p, liniProduk.data.title) }}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="katalog-kosong" data-katalog-kosong hidden>
+      <p>Tidak ada produk yang cocok dengan filter atau pencarian Anda.</p>
+      <div class="katalog-kosong-aksi">
+        <button type="button" class="tombol-outline" data-katalog-reset-kosong>Reset semua filter</button>
+        <a class="tombol-wa" href="https://wa.me/{{ site.whatsapp_1.number }}?text={{ site.pesanDefault | urlencode }}" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+      </div>
+    </div>
+
+    <nav class="katalog-paginasi" aria-label="Halaman katalog" data-katalog-paginasi hidden></nav>
+  </div>
 </div>
+
+<script src="/assets/js/katalog.js" defer></script>

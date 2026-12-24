@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: Grosir Botol Plastik dan Kemasan
-description: Grosir botol plastik, toples, cup, dan kantong dari Laju Official. Pilih produk di katalog, lalu pesan langsung lewat WhatsApp. Jas hujan & topi, Gizi Prima, dan Digital Marketing segera hadir.
+description: "Katalog produk dan layanan Laju Official: Grosir Botol, Jas Hujan & Topi, Gizi Prima, dan Digital Marketing. Pilih produk di katalog, lalu pesan langsung lewat WhatsApp."
 permalink: /
 ---
 {% from "partials/macros.njk" import tombolWa, kartuLiniPratinjau, kartuArtikel, kartuProduk, gambar, formPembeli with context %}
@@ -53,16 +53,16 @@ permalink: /
   </div>
 
   <div class="filter-baris">
-    <div class="filter-track" role="group" aria-label="Jenis produk">
-      <button type="button" class="filter-chip" data-jenis="" aria-pressed="true">Semua</button>
-      {% for j in collections.jenis %}
-        {% set produkJenis = collections.produk | where("data.jenis", j.data.slug) %}
-        {% if produkJenis.length %}
-          <button type="button" class="filter-chip" data-jenis="{{ j.data.slug }}" aria-pressed="false">{{ j.data.title }}</button>
+    <div class="filter-track" role="group" aria-label="Lini usaha">
+      <button type="button" class="filter-chip" data-lini="" aria-pressed="true">Semua</button>
+      {% for l in collections.lini %}
+        {% set produkLini = collections.produk | where("data.lini", l.data.slug) %}
+        {% if produkLini.length %}
+          <button type="button" class="filter-chip" data-lini="{{ l.data.slug }}" aria-pressed="false">{{ l.data.title }}</button>
         {% endif %}
       {% endfor %}
     </div>
-    <button type="button" class="filter-lainnya" aria-expanded="false" aria-label="Lihat semua jenis" hidden>
+    <button type="button" class="filter-lainnya" aria-expanded="false" aria-label="Lihat semua lini" hidden>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
@@ -70,13 +70,22 @@ permalink: /
   <div class="grid" data-produk>
     {% for p in collections.produk %}
       {% set liniProduk = collections.lini | find("data.slug", p.data.lini) %}
-      <div class="produk-item" data-jenis="{{ p.data.jenis }}" data-teks="{{ (p.data.title + ' ' + (p.data.spek or '') + ' ' + liniProduk.data.title) | lower }}">
+      <div class="produk-item" data-lini="{{ p.data.lini }}" data-teks="{{ (p.data.title + ' ' + (p.data.spek or '')) | lower }}">
         {{ kartuProduk(p, liniProduk.data.title) }}
       </div>
     {% endfor %}
   </div>
 
-  <p class="produk-kosong" data-kosong hidden>Produk yang Anda cari belum ada. Coba kata lain, atau tanyakan langsung kepada kami lewat WhatsApp.</p>
+  <div class="produk-kosong" data-kosong hidden>
+    <p data-kosong-teks>Produk yang Anda cari belum ada. Coba kata lain, atau tanyakan langsung kepada kami lewat WhatsApp.</p>
+    <button type="button" class="tombol-outline tombol-kecil" data-cari-semua-lini hidden>Cari di semua lini</button>
+  </div>
+
+  <div class="artikel-lihat-bawah produk-lihat-bawah">
+    <a class="artikel-lihat" href="/katalog/" aria-label="Lihat semua produk" data-tooltip="Lihat semua" data-lihat-semua-produk>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
 </section>
 
 <section class="langkah judul-tengah" aria-labelledby="langkah-judul">
@@ -124,7 +133,7 @@ permalink: /
       {% endfor %}
     </div>
     <div class="artikel-lihat-bawah">
-      <a class="artikel-lihat" href="/artikel/" aria-label="Lihat semua artikel">
+      <a class="artikel-lihat" href="/artikel/" aria-label="Lihat semua artikel" data-tooltip="Lihat semua">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -168,27 +177,56 @@ permalink: /
     var chips = document.querySelectorAll('.filter-chip');
     var items = document.querySelectorAll('[data-produk] .produk-item');
     var kosong = document.querySelector('[data-kosong]');
+    var kosongTeks = document.querySelector('[data-kosong-teks]');
+    var cariSemuaLiniBtn = document.querySelector('[data-cari-semua-lini]');
+    var wadahProduk = document.querySelector('[data-produk]');
+    var lihatSemuaProduk = document.querySelector('[data-lihat-semua-produk]');
     var track = document.querySelector('.filter-track');
     var lainnya = document.querySelector('.filter-lainnya');
-    var jenisAktif = '';
+    var liniAktif = '';
 
     function pilih(chip) {
-      jenisAktif = chip.getAttribute('data-jenis');
+      liniAktif = chip.getAttribute('data-lini');
       chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      if (lihatSemuaProduk) {
+        lihatSemuaProduk.href = liniAktif ? '/katalog/?lini=' + encodeURIComponent(liniAktif) : '/katalog/';
+      }
       segarkan();
     }
 
     function segarkan() {
       var kata = cari.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       var n = 0;
+      var nSemua = 0;
       items.forEach(function (el) {
-        var cocokJenis = !jenisAktif || el.getAttribute('data-jenis') === jenisAktif;
         var cocokKata = kata.every(function (k) { return el.getAttribute('data-teks').indexOf(k) !== -1; });
-        var cocok = cocokJenis && cocokKata;
+        if (cocokKata) nSemua++;
+        var cocokLini = !liniAktif || el.getAttribute('data-lini') === liniAktif;
+        var cocok = cocokLini && cocokKata;
         if (cocok) n++;
         el.hidden = !cocok || n > BATAS;
       });
+      if (wadahProduk) {
+        wadahProduk.classList.remove('hasil-berubah');
+        void wadahProduk.offsetWidth;
+        wadahProduk.classList.add('hasil-berubah');
+      }
       kosong.hidden = n !== 0;
+      if (n === 0 && cariSemuaLiniBtn && kosongTeks) {
+        if (liniAktif && kata.length && nSemua > 0) {
+          kosongTeks.textContent = 'Tidak ada hasil di lini ini, tetapi ditemukan ' + nSemua + ' produk di lini lain.';
+          cariSemuaLiniBtn.hidden = false;
+        } else {
+          kosongTeks.textContent = 'Produk yang Anda cari belum ada. Coba kata lain, atau tanyakan langsung kepada kami lewat WhatsApp.';
+          cariSemuaLiniBtn.hidden = true;
+        }
+      }
+    }
+
+    if (cariSemuaLiniBtn) {
+      cariSemuaLiniBtn.addEventListener('click', function () {
+        pilih(chips[0]);
+      });
     }
 
     cari.addEventListener('input', segarkan);

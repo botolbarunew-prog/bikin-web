@@ -5,6 +5,27 @@ layout: layouts/base.njk
 {% set nomor = slug | waFor(site) %}
 {% set pesanLini = pesanWa or site.pesanDefault %}
 
+{% set liniCrumbs = [
+  {"@type": "ListItem", "position": 1, "name": "Beranda", "item": siteUrl + "/"},
+  {"@type": "ListItem", "position": 2, "name": title, "item": siteUrl + page.url}
+] %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": liniCrumbs} | dump | safe }}
+</script>
+
+{% if areaServed and areaServed.length %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": title + " — " + site.nama,
+  "description": description,
+  "provider": {"@type": "Organization", "name": site.nama, "url": siteUrl + "/"},
+  "areaServed": areaServed
+} | dump | safe }}
+</script>
+{% endif %}
+
 {{ breadcrumb([{"name": "Beranda", "url": "/"}, {"name": title, "url": page.url}]) }}
 
 {% if tampilan == "layanan" %}
@@ -16,7 +37,10 @@ layout: layouts/base.njk
     <h1>{{ title }}</h1>
     {% if description %}<p class="lead">{{ description }}</p>{% endif %}
     {% if status == "aktif" %}
-      <p>{{ tombolWa(nomor, pesanLini, "Hubungi via WhatsApp") }}</p>
+      <p class="hero-aksi">
+        {{ tombolWa(nomor, pesanLini, "Hubungi via WhatsApp") }}
+        <a class="tombol-outline" href="/katalog/?lini={{ slug }}">Lihat di Katalog</a>
+      </p>
     {% else %}
       <p class="status-segera"><span class="badge badge-outline">Segera hadir</span></p>
       <p>Lini ini sedang disiapkan. Hubungi kami untuk informasi terbaru.</p>
@@ -42,11 +66,32 @@ layout: layouts/base.njk
     </div>
   </section>
 
-  {% set artikelLini = collections.artikel | where("data.lini", slug) %}
+  {% if areaGrup and areaGrup.length %}
+  <section class="area-pengiriman" aria-labelledby="area-judul">
+    <h2 id="area-judul">Jangkauan Pengiriman</h2>
+    {% if areaCatatan %}<p class="area-lead">{{ areaCatatan }}</p>{% endif %}
+    <div class="area-grid">
+      {% for g in areaGrup %}
+        <div class="area-grup">
+          <h3 class="area-wilayah">{{ g.wilayah }}</h3>
+          <p class="area-daftar">{{ g.daftar }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% set artikelSemuaLini = collections.artikel | where("data.lini", slug) %}
+  {% set artikelLini = artikelSemuaLini | limit(3) %}
   <section>
-    <h2>Artikel</h2>
+    <div class="bagian-judul">
+      <h2>Artikel</h2>
+      {% if artikelSemuaLini.length > 3 %}
+        <a class="tombol-outline tombol-kecil" href="/artikel/?lini={{ slug }}">Lihat semua artikel</a>
+      {% endif %}
+    </div>
     {% if artikelLini.length %}
-      <div class="grid">
+      <div class="grid grid-3">
         {% for a in artikelLini %}
           {{ kartuArtikel(a) }}
         {% endfor %}

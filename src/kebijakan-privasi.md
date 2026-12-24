@@ -7,6 +7,8 @@ permalink: /kebijakan-privasi/
 
 # Kebijakan Privasi
 
-Kami hanya mengumpulkan data yang diperlukan untuk melayani pesanan dan meningkatkan situs. Data Anda tidak dijual kepada pihak lain.
+Situs ini tidak menggunakan sistem keranjang belanja, akun pengguna, atau formulir pembayaran. Informasi yang Anda sampaikan saat menghubungi kami melalui WhatsApp atau email hanya digunakan untuk menjawab pertanyaan dan memproses pesanan Anda.
 
-Teks ini masih contoh dan perlu ditinjau sebelum dipublikasikan.
+Kami tidak menjual atau membagikan data kontak Anda kepada pihak ketiga yang tidak berkepentingan dengan layanan pemesanan dan pengiriman.
+
+Jika Anda memiliki pertanyaan terkait data yang pernah Anda kirimkan atau ingin meminta penghapusan riwayat kontak, silakan hubungi kami melalui email `hrdlajudigitalmarketing@gmail.com`.

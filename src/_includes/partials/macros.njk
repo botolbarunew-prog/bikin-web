@@ -103,10 +103,17 @@
     <label for="fp-produk">Produk</label>
     <input id="fp-produk" name="produk" type="text" role="combobox" aria-expanded="false" aria-controls="daftar-produk" aria-autocomplete="list" aria-describedby="fp-pesan" autocomplete="off" placeholder="Ketik atau pilih produk">
     <ul id="daftar-produk" class="combo-daftar" role="listbox" hidden>
-      {% for j in collections.jenis %}
-        {% set produkJenis = collections.produk | where("data.jenis", j.data.slug) %}
-        {% if produkJenis.length %}
-          <li role="option" id="opsi-{{ j.data.slug }}" data-nomor="{{ produkJenis[0].data.lini | waFor(site) }}">{{ j.data.title }}</li>
+      {% for l in collections.lini %}
+        {% set jenisLini = collections.jenis | where("data.lini", l.data.slug) %}
+        {% set adaProdukLini = (collections.produk | where("data.lini", l.data.slug)).length > 0 %}
+        {% if adaProdukLini and jenisLini.length %}
+          <li class="combo-grup" role="presentation" data-combo-grup="{{ l.data.slug }}">{{ l.data.title }}</li>
+          {% for j in jenisLini %}
+            {% set produkJenis = collections.produk | where("data.jenis", j.data.slug) %}
+            {% if produkJenis.length %}
+              <li role="option" id="opsi-{{ j.data.slug }}" data-grup="{{ l.data.slug }}" data-nomor="{{ produkJenis[0].data.lini | waFor(site) }}">{{ j.data.title }}</li>
+            {% endif %}
+          {% endfor %}
         {% endif %}
       {% endfor %}
     </ul>

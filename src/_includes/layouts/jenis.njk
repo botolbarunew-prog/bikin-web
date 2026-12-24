@@ -27,26 +27,41 @@ layout: layouts/base.njk
 
 {% set produkJenis = collections.produk | where("data.jenis", slug) %}
 <section>
-  <h2>Produk</h2>
+  <div class="bagian-judul">
+    <h2>Produk</h2>
+    <a class="tombol-outline tombol-kecil" href="/katalog/?lini={{ lini }}&jenis={{ slug }}">Filter di Katalog</a>
+  </div>
   {% if produkJenis.length %}
-    <div class="grid">
+    <div class="grid katalog-grid" data-katalog-grid>
       {% for p in produkJenis %}
-        {{ kartuProduk(p, liniObj.data.title) }}
+        <div class="katalog-item">
+          {{ kartuProduk(p, liniObj.data.title) }}
+        </div>
       {% endfor %}
     </div>
+    <nav class="katalog-paginasi" aria-label="Halaman produk {{ title }}" data-katalog-paginasi hidden></nav>
+    <script src="/assets/js/katalog.js" defer></script>
   {% else %}
     <p>Produk untuk jenis ini sedang disiapkan. Silakan hubungi kami untuk informasi terbaru.</p>
   {% endif %}
 </section>
 
-{% set artikelJenis = collections.artikel | whereIncludes("data.jenis", slug) %}
-{% if artikelJenis.length %}
+{% set artikelSemuaJenis = collections.artikel | whereIncludes("data.jenis", slug) %}
+{% set artikelJenis = artikelSemuaJenis | limit(3) %}
 <section>
-  <h2>Artikel</h2>
-  <div class="grid">
-    {% for a in artikelJenis %}
-      {{ kartuArtikel(a) }}
-    {% endfor %}
+  <div class="bagian-judul">
+    <h2>Artikel</h2>
+    {% if artikelSemuaJenis.length > 3 %}
+      <a class="tombol-outline tombol-kecil" href="/artikel/?lini={{ lini }}">Lihat semua artikel</a>
+    {% endif %}
   </div>
+  {% if artikelJenis.length %}
+    <div class="grid grid-3">
+      {% for a in artikelJenis %}
+        {{ kartuArtikel(a) }}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="related-kosong">Belum ada artikel untuk jenis ini.</p>
+  {% endif %}
 </section>
-{% endif %}

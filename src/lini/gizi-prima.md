@@ -5,4 +5,24 @@ urutan: 3
 description: Produk seputar Makan Bergizi Gratis, matang maupun mentah.
 pesanWa: Halo, saya ingin tanya tentang produk Gizi Prima.
 status: aktif
+areaCatatan: Melayani pengiriman produk pangan dan menu pendukung MBG dari Kebumen untuk wilayah sekitar Jawa bagian selatan dan DI Yogyakarta.
+areaGrup:
+  - wilayah: Kebumen & Jawa Tengah Selatan
+    daftar: "Kebumen, Purworejo, Cilacap, Banyumas (Purwokerto), Purbalingga, Banjarnegara, Wonosobo, Magelang"
+  - wilayah: DI Yogyakarta
+    daftar: "Kulon Progo, Bantul, Sleman, Kota Yogyakarta, Gunungkidul"
+areaServed:
+  - Kebumen
+  - Purworejo
+  - Cilacap
+  - Banyumas
+  - Purbalingga
+  - Banjarnegara
+  - Wonosobo
+  - Magelang
+  - Kulon Progo
+  - Bantul
+  - Sleman
+  - Kota Yogyakarta
+  - Gunungkidul
 ---

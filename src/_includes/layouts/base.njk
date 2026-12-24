@@ -13,7 +13,21 @@
   <meta name="google-site-verification" content="YC7Xj8ztNaq1_S70V1GbIjKWcJVchpZdfljttF7wOTE">
   <title>{{ seoJudul or title }} | {{ site.nama }}</title>
   <meta property="og:site_name" content="{{ site.nama }}">
+  <meta property="og:title" content="{{ seoJudul or title }}">
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+  <meta property="og:url" content="{{ siteUrl }}{{ page.url }}">
+  <meta property="og:type" content="{% if page.inputPath and ('/artikel/' in page.inputPath) %}article{% else %}website{% endif %}">
+  {% set ogFoto = foto or gambar or (galeri[0] if galeri else "") %}
+  {% if ogFoto and ("/assets/placeholder/" not in ogFoto) %}
+  <meta property="og:image" content="{{ siteUrl }}{{ ogFoto }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ siteUrl }}{{ ogFoto }}">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
+  <meta name="twitter:title" content="{{ seoJudul or title }}">
+  {% if description %}<meta name="twitter:description" content="{{ description }}">{% endif %}
   <link rel="canonical" href="{{ siteUrl }}{{ page.url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

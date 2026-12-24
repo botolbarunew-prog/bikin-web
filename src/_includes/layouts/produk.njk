@@ -99,14 +99,34 @@ layout: layouts/base.njk
     <h1>{{ title }}</h1>
 
     {% if varian and varian.length %}
+      {% set jmlGrupUkuran = 0 %}
+      {% for g in varian %}{% if g.nama and g.nama.indexOf("Ukuran ") == 0 %}{% set jmlGrupUkuran = jmlGrupUkuran + 1 %}{% endif %}{% endfor %}
+      {% set ukuranBersama = jmlGrupUkuran > 1 %}
+      {% set sudahCekUkuran = false %}
       <form class="pilihan" id="pilihan-produk" aria-label="Pilihan {{ title }}">
+        {% if ukuranBersama %}
+          {% set ukuranAwal = "" %}
+          {% for g in varian %}
+            {% if not ukuranAwal and g.nama and g.nama.indexOf("Ukuran ") == 0 %}
+              {% set ukuranAwal = g.nama.replace("Ukuran ", "") + " " + g.opsi[0].nama %}
+            {% endif %}
+          {% endfor %}
+          <p class="pilihan-ringkasan"><span class="grup-nama">Ukuran dipilih:</span> <strong class="grup-hasil" data-hasil-bersama>{{ ukuranAwal }}</strong></p>
+        {% endif %}
         {% for g in varian %}
           {% set gi = loop.index %}
+          {% set iniUkuranBersama = ukuranBersama and g.nama and g.nama.indexOf("Ukuran ") == 0 %}
+          {% set grupChecked = (not iniUkuranBersama) or (not sudahCekUkuran) %}
+          {% if iniUkuranBersama and not sudahCekUkuran %}{% set sudahCekUkuran = true %}{% endif %}
           <fieldset class="grup-pilihan">
-            <legend><span class="grup-nama">{{ g.nama }}:</span> <strong class="grup-hasil" data-hasil="{{ gi }}">{{ g.opsi[0].nama }}</strong></legend>
+            {% if iniUkuranBersama %}
+              <legend><span class="grup-nama">{{ g.nama }}</span></legend>
+            {% else %}
+              <legend><span class="grup-nama">{{ g.nama }}:</span> <strong class="grup-hasil" data-hasil="{{ gi }}">{% if grupChecked %}{{ g.opsi[0].nama }}{% endif %}</strong></legend>
+            {% endif %}
             <div class="opsi-daftar">
               {% for o in g.opsi %}
-                <input class="opsi-input" type="radio" id="g{{ gi }}-o{{ loop.index }}" name="grup-{{ gi }}" value="{{ o.nama }}" data-grup="{{ g.nama }}" data-index="{{ gi }}" data-gambar="{{ o.gambar or '' }}"{% if loop.first %} checked{% endif %}>
+                <input class="opsi-input" type="radio" id="g{{ gi }}-o{{ loop.index }}" name="{% if iniUkuranBersama %}ukuran-bersama{% else %}grup-{{ gi }}{% endif %}" value="{{ o.nama }}" data-grup="{{ g.nama }}" data-index="{{ gi }}" data-gambar="{{ o.gambar or '' }}"{% if loop.first and grupChecked %} checked{% endif %}>
                 <label class="opsi-label" for="g{{ gi }}-o{{ loop.index }}">{{ o.nama }}</label>
               {% endfor %}
             </div>
