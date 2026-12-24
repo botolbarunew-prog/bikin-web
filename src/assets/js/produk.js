@@ -317,11 +317,20 @@
     var fotoPilihan = "";
 
     if (form) {
+      var hasilBersama = form.querySelector("[data-hasil-bersama]");
+      if (hasilBersama) hasilBersama.textContent = "";
+      form.querySelectorAll("[data-hasil]").forEach(function (el) {
+        el.textContent = "";
+      });
       form.querySelectorAll("input[type=radio]:checked").forEach(function (input) {
         var grup = input.getAttribute("data-grup");
         var index = input.getAttribute("data-index");
 
         pilihan.push(grup + ": " + input.value);
+
+        if (hasilBersama && input.name === "ukuran-bersama") {
+          hasilBersama.textContent = grup.replace(/^Ukuran\s+/i, "") + " " + input.value;
+        }
 
         var hasil = document.querySelector('[data-hasil="' + index + '"]');
         if (hasil) hasil.textContent = input.value;

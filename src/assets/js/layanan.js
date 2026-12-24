@@ -9,6 +9,7 @@
   var kotak = form.querySelector("[data-combo]");
   var daftar = form.querySelector("#daftar-produk");
   var opsi = Array.prototype.slice.call(daftar.querySelectorAll("[role=option]"));
+  var grupLabels = Array.prototype.slice.call(daftar.querySelectorAll("[data-combo-grup]"));
   var pesan = form.querySelector(".form-pesan");
   var aktif = -1;
 
@@ -23,9 +24,15 @@
   // Daftar mengikuti ketikan: hanya produk yang mengandung teks yang tampil
   function saring() {
     var kunci = input.value.trim().toLowerCase();
+    var grupAda = {};
     opsi.forEach(function (o) {
-      o.hidden = kunci !== "" && teksOpsi(o).toLowerCase().indexOf(kunci) === -1;
+      var sembunyi = kunci !== "" && teksOpsi(o).toLowerCase().indexOf(kunci) === -1;
+      o.hidden = sembunyi;
+      if (!sembunyi) grupAda[o.getAttribute("data-grup") || ""] = true;
       o.setAttribute("aria-selected", teksOpsi(o).toLowerCase() === kunci ? "true" : "false");
+    });
+    grupLabels.forEach(function (g) {
+      g.hidden = !grupAda[g.getAttribute("data-combo-grup") || ""];
     });
     aktif = -1;
     clearAktif();
