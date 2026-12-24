@@ -61,9 +61,26 @@ module.exports = function (eleventyConfig) {
   const urutkan = (a, b) => (a.data.urutan ?? 999) - (b.data.urutan ?? 999);
   eleventyConfig.addCollection("lini", (c) => c.getFilteredByGlob("src/lini/*.md").sort(urutkan));
   eleventyConfig.addCollection("jenis", (c) => c.getFilteredByGlob("src/jenis/*.md").sort(urutkan));
-  eleventyConfig.addCollection("produk", (c) => c.getFilteredByGlob("src/produk/*.md"));
+  eleventyConfig.addCollection("produk", (c) =>
+    c.getFilteredByGlob("src/produk/*.md").sort((a, b) => {
+      const aUnggul = a.data.unggulan ? 1 : 0;
+      const bUnggul = b.data.unggulan ? 1 : 0;
+      if (aUnggul !== bUnggul) return bUnggul - aUnggul;
+      const punyaFoto = (p) => (p.data.foto && !String(p.data.foto).includes("/assets/placeholder/") ? 1 : 0);
+      const diffFoto = punyaFoto(b) - punyaFoto(a);
+      if (diffFoto !== 0) return diffFoto;
+      return String(a.data.title || "").localeCompare(String(b.data.title || ""), "id");
+    })
+  );
   eleventyConfig.addCollection("artikel", (c) =>
-    c.getFilteredByGlob("src/artikel/*.md").sort((a, b) => new Date(b.data.tanggal) - new Date(a.data.tanggal))
+    c.getFilteredByGlob("src/artikel/*.md").sort((a, b) => {
+      const diffTgl = new Date(b.data.tanggal) - new Date(a.data.tanggal);
+      if (diffTgl !== 0) return diffTgl;
+      const punyaFoto = (p) => (p.data.foto && !String(p.data.foto).includes("/assets/placeholder/") ? 1 : 0);
+      const diffFoto = punyaFoto(b) - punyaFoto(a);
+      if (diffFoto !== 0) return diffFoto;
+      return String(a.data.title || "").localeCompare(String(b.data.title || ""), "id");
+    })
   );
 
   // Ambil nilai dari path seperti "data.slug"
