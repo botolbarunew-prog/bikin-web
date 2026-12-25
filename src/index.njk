@@ -207,9 +207,13 @@ permalink: /
         el.hidden = !cocok || n > BATAS;
       });
       if (wadahProduk) {
-        wadahProduk.classList.remove('hasil-berubah');
-        void wadahProduk.offsetWidth;
-        wadahProduk.classList.add('hasil-berubah');
+        var terlihat = Array.prototype.slice.call(items).filter(function (el) { return !el.hidden; });
+        terlihat.forEach(function (el, idx) {
+          el.classList.remove('kartu-stagger');
+          el.style.setProperty('--stagger-i', idx);
+          void el.offsetWidth;
+          el.classList.add('kartu-stagger');
+        });
       }
       kosong.hidden = n !== 0;
       if (n === 0 && cariSemuaLiniBtn && kosongTeks) {
@@ -230,6 +234,31 @@ permalink: /
     }
 
     cari.addEventListener('input', segarkan);
+
+    // Animasi muncul satu per satu saat bagian Produk & Artikel masuk layar, dan memudar lagi saat keluar (seperti kartu langkah).
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      function pasangScrollStagger(grid, selectorKartu) {
+        if (!grid) return;
+        new IntersectionObserver(function (entries) {
+          var cards = Array.prototype.slice.call(grid.querySelectorAll(selectorKartu)).filter(function (el) { return !el.hidden; });
+          if (entries[0].isIntersecting) {
+            cards.forEach(function (el, idx) {
+              el.style.setProperty('--stagger-i', idx);
+              el.classList.remove('kartu-tunggu', 'kartu-stagger');
+              void el.offsetWidth;
+              el.classList.add('kartu-stagger');
+            });
+          } else {
+            cards.forEach(function (el) {
+              el.classList.remove('kartu-stagger');
+              el.classList.add('kartu-tunggu');
+            });
+          }
+        }, { threshold: 0.15 }).observe(grid);
+      }
+      pasangScrollStagger(wadahProduk, '.produk-item');
+      pasangScrollStagger(document.querySelector('[data-geser]'), '.kartu-artikel');
+    }
 
     // Kolom cari: awalnya hanya ikon dengan teks "Coba cari..." yang mengetik dan menghapus berulang.
     // Di layar sempit (399px ke bawah) teksnya disembunyikan, jadi tertutup hanya tampil ikon.
