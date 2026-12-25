@@ -29,6 +29,7 @@
   <meta name="twitter:title" content="{{ seoJudul or title }}">
   {% if description %}<meta name="twitter:description" content="{{ description }}">{% endif %}
   <link rel="canonical" href="{{ siteUrl }}{{ page.url }}">
+  <link rel="icon" type="image/png" href="/assets/uploads/logo-laju.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
@@ -39,6 +40,7 @@
     "@type": "Organization",
     "name": "{{ site.nama }}",
     "url": "{{ siteUrl }}/",
+    "logo": "{{ siteUrl }}/assets/uploads/logo-laju.png",
     "description": "{{ site.tagline }}",
     "email": "{{ site.email }}",
     "address": {"@type": "PostalAddress", "streetAddress": "{{ site.address }}", "addressCountry": "ID"},
@@ -55,7 +57,9 @@
 <body>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="/">{{ site.nama }}</a>
+      <a class="brand" href="/" aria-label="{{ site.nama }}">
+        <img class="brand-logo" src="/assets/uploads/logo-laju-putih.png" alt="{{ site.nama }}" width="348" height="225">
+      </a>
 
       <input type="checkbox" id="menu-toggle" class="menu-check">
       <label for="menu-toggle" class="menu-btn" aria-label="Buka atau tutup menu">
@@ -101,7 +105,9 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-kontak">
-        <p class="footer-brand">{{ site.nama }}</p>
+        <p class="footer-brand">
+          <img class="footer-brand-logo" src="/assets/uploads/logo-laju-putih.png" alt="{{ site.nama }}" width="348" height="225">
+        </p>
         <p class="footer-muted footer-tagline">{{ site.tagline }}</p>
         <h2 class="footer-judul">Kontak</h2>
         <p class="footer-muted">{{ site.address }}</p>

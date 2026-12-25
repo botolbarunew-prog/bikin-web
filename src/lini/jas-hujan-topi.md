@@ -6,6 +6,7 @@ pesanWa: Halo, saya ingin tanya tentang produk Jas Hujan & Topi.
 status: aktif
 urutan: 2
 areaCatatan: Pengiriman utama dari Kebumen ke seluruh Indonesia melalui ekspedisi dan kargo. Untuk rute tertentu atau luar Jawa, pesanan dapat dikirim langsung dari gudang mitra (misalnya Jakarta) agar ongkos kirim lebih hemat.
+areaModa: Pengiriman menyesuaikan volume dan tujuan, mulai dari ekspedisi/kargo, bus, kereta api, kapal, armada truk, hingga kurir instan (Gojek/Grab) untuk area dekat.
 areaGrup:
   - wilayah: Jawa
     daftar: "Banten, Jawa Tengah, Jawa Barat, DKI Jakarta, Jawa Timur, DI Yogyakarta"

@@ -32,8 +32,28 @@ layout: layouts/base.njk
 {% include "partials/layanan.njk" %}
 {% else %}
 
-<div class="lini-hero lini-{{ slug }}">
-  <div>
+{% set produkSemuaLini = collections.produk | where("data.lini", slug) %}
+{% set fotoKolase = [] %}
+{% for pr in produkSemuaLini %}
+  {% if fotoKolase.length < 3 %}
+    {% set fotoPolos = "" %}
+    {% if pr.data.galeri and pr.data.galeri.length %}
+      {% for gf in pr.data.galeri %}
+        {% if not fotoPolos and gf and gf != pr.data.foto and ("/assets/placeholder/" not in gf) and ("-1." not in gf) %}
+          {% set fotoPolos = gf %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% if fotoPolos %}
+      {% set _ = fotoKolase.push({"src": fotoPolos, "alt": pr.data.title}) %}
+    {% elif pr.data.foto and ("/assets/placeholder/" not in pr.data.foto) %}
+      {% set _ = fotoKolase.push({"src": pr.data.foto, "alt": pr.data.title}) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+<div class="lini-hero-ref lini-{{ slug }}">
+  <div class="lini-hero-teks">
     <h1>{{ title }}</h1>
     {% if description %}<p class="lead">{{ description }}</p>{% endif %}
     {% if status == "aktif" %}
@@ -43,12 +63,22 @@ layout: layouts/base.njk
       </p>
     {% else %}
       <p class="status-segera"><span class="badge badge-outline">Segera hadir</span></p>
-      <p>Lini ini sedang disiapkan. Hubungi kami untuk informasi terbaru.</p>
+      <p>Lini ini sedang disiapkan.</p>
       <p>{{ tombolWa(nomor, pesanLini, "Tanya via WhatsApp") }}</p>
     {% endif %}
   </div>
-  <div class="foto lini-foto">
-    {{ fotoLini(gambar, title, null) }}
+  <div class="lini-kolase" aria-label="Galeri {{ title }}">
+    <div class="lini-kolase-utama">
+      {{ fotoLini(fotoKolase[0].src if fotoKolase[0] else gambar, fotoKolase[0].alt if fotoKolase[0] else title, null) }}
+    </div>
+    <div class="lini-kolase-samping">
+      <div class="lini-kolase-kecil">
+        {{ fotoLini(fotoKolase[1].src if fotoKolase[1] else null, fotoKolase[1].alt if fotoKolase[1] else title, null) }}
+      </div>
+      <div class="lini-kolase-kecil">
+        {{ fotoLini(fotoKolase[2].src if fotoKolase[2] else null, fotoKolase[2].alt if fotoKolase[2] else title, null) }}
+      </div>
+    </div>
   </div>
 </div>
 
@@ -57,47 +87,185 @@ layout: layouts/base.njk
 {% endif %}
 
 {% if status == "aktif" %}
-  <section>
-    <h2>Jenis produk</h2>
-    <div class="grid">
-      {% for j in collections.jenis | where("data.lini", slug) %}
-        {{ kartuJenis(j) }}
+  {% set daftarJenisLini = collections.jenis | where("data.lini", slug) %}
+  <section class="lini-section" aria-labelledby="jenis-judul" data-jenis-carousel>
+    <div class="bagian-judul">
+      <h2 id="jenis-judul">Jenis produk</h2>
+      <div class="lini-dest-aksi">
+        <div class="lini-dest-nav" data-dest-nav hidden>
+          <button type="button" class="lini-dest-btn" data-dest-prev aria-label="Geser ke kiri">&lsaquo;</button>
+          <button type="button" class="lini-dest-btn" data-dest-next aria-label="Geser ke kanan">&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+    <div class="lini-dest-row" data-dest-track>
+      {% for j in daftarJenisLini %}
+        {% set produkDalamJenis = collections.produk | where("data.jenis", j.data.slug) %}
+        {% set fotoPertama = "" %}
+        {% for pr in produkDalamJenis %}
+          {% if not fotoPertama and pr.data.galeri and pr.data.galeri.length %}
+            {% for gf in pr.data.galeri %}
+              {% if not fotoPertama and gf and gf != pr.data.foto and ("/assets/placeholder/" not in gf) and ("-1." not in gf) %}
+                {% set fotoPertama = gf %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        {% if not fotoPertama %}
+          {% for pr in produkDalamJenis %}
+            {% if not fotoPertama and pr.data.foto and ("/assets/placeholder/" not in pr.data.foto) %}
+              {% set fotoPertama = pr.data.foto %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        <a class="lini-dest-card" href="{{ j.url }}">
+          <div class="lini-dest-foto">
+            {{ fotoLini(fotoPertama, j.data.title, null) }}
+          </div>
+          <h3>{{ j.data.title }}</h3>
+          <span class="lini-dest-meta">{{ produkDalamJenis.length }} produk</span>
+        </a>
       {% endfor %}
     </div>
+    <script>
+      (function () {
+        var root = document.currentScript.parentElement;
+        var track = root.querySelector("[data-dest-track]");
+        var nav = root.querySelector("[data-dest-nav]");
+        var prev = root.querySelector("[data-dest-prev]");
+        var next = root.querySelector("[data-dest-next]");
+        if (!track || !nav || !prev || !next) return;
+        function update() {
+          var bisaGeser = track.scrollWidth - track.clientWidth > 4;
+          nav.hidden = !bisaGeser;
+          prev.disabled = track.scrollLeft <= 2;
+          next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+        }
+        function geser(arah) {
+          var step = Math.max(240, Math.round(track.clientWidth * 0.75));
+          track.scrollBy({ left: arah * step, behavior: "smooth" });
+        }
+        prev.addEventListener("click", function () { geser(-1); });
+        next.addEventListener("click", function () { geser(1); });
+        track.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      })();
+    </script>
   </section>
 
   {% if areaGrup and areaGrup.length %}
-  <section class="area-pengiriman" aria-labelledby="area-judul">
-    <h2 id="area-judul">Jangkauan Pengiriman</h2>
-    {% if areaCatatan %}<p class="area-lead">{{ areaCatatan }}</p>{% endif %}
-    <div class="area-grid">
-      {% for g in areaGrup %}
-        <div class="area-grup">
-          <h3 class="area-wilayah">{{ g.wilayah }}</h3>
-          <p class="area-daftar">{{ g.daftar }}</p>
-        </div>
-      {% endfor %}
+  <section class="lini-section area-pengiriman" aria-labelledby="area-judul">
+    <div class="area-peta" role="img" aria-label="Peta jangkauan pengiriman dari Kebumen ke seluruh Indonesia">
+      <svg viewBox="0 0 960 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <!-- Garis grid latar sangat halus -->
+        <defs>
+          <pattern id="peta-grid-{{ slug }}" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.7"/>
+          </pattern>
+        </defs>
+        <rect width="960" height="260" fill="url(#peta-grid-{{ slug }})"/>
+        <!-- Siluet minimalis kepulauan Indonesia -->
+        <g fill="#CBD5E1" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round">
+          <!-- Sumatra -->
+          <path d="M88,46 L112,56 L142,88 L178,118 L222,148 L246,168 L236,182 L208,166 L172,140 L132,108 L98,74 Z"/>
+          <!-- Jawa -->
+          <path d="M254,186 L296,186 L342,190 L388,194 L424,196 L422,208 L382,206 L336,204 L292,200 L254,198 Z"/>
+          <!-- Bali & Nusa Tenggara -->
+          <path d="M432,198 L452,196 L456,205 L432,207 Z"/>
+          <path d="M464,198 L494,196 L496,205 L466,206 Z"/>
+          <path d="M506,200 L544,197 L546,206 L508,208 Z"/>
+          <!-- Kalimantan -->
+          <path d="M318,74 L358,56 L402,52 L438,70 L452,102 L438,136 L408,154 L364,158 L328,144 L312,112 Z"/>
+          <!-- Sulawesi -->
+          <path d="M488,80 L516,74 L548,80 L540,94 L518,92 L508,116 L532,130 L526,154 L510,152 L506,128 L492,150 L478,144 L488,116 Z"/>
+          <!-- Maluku -->
+          <path d="M590,94 L610,84 L618,108 L602,126 L592,118 Z"/>
+          <path d="M622,128 L652,124 L654,136 L622,138 Z"/>
+          <!-- Papua -->
+          <path d="M694,92 L744,82 L796,94 L848,114 L880,136 L868,158 L822,154 L782,140 L740,132 L704,118 Z"/>
+        </g>
+        <!-- Garis rute halus dari Kebumen ke pulau tujuan (hanya untuk lini nasional) -->
+        {% if slug != "gizi-prima" %}
+          <g fill="none" stroke="#0A192F" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28">
+            <path d="M322,194 Q240,145 186,142"/>
+            <path d="M322,194 Q355,140 384,118"/>
+            <path d="M322,194 Q385,172 444,200"/>
+            <path d="M322,194 Q410,132 504,118"/>
+          </g>
+          <circle cx="186" cy="142" r="4" fill="#0A192F" opacity="0.55"/>
+          <circle cx="384" cy="118" r="4" fill="#0A192F" opacity="0.55"/>
+          <circle cx="444" cy="200" r="4" fill="#0A192F" opacity="0.55"/>
+          <circle cx="504" cy="118" r="4" fill="#0A192F" opacity="0.55"/>
+        {% endif %}
+        <!-- Lingkaran jangkauan & pin utama Kebumen -->
+        <circle cx="322" cy="194" r="16" fill="#FFD60A" opacity="0.35"/>
+        <path d="M322,194 C312,182 308,174 308,167 A14,14 0 1,1 336,167 C336,174 332,182 322,194 Z" fill="#0A192F"/>
+        <circle cx="322" cy="167" r="5" fill="#FFD60A"/>
+      </svg>
+      <div class="area-peta-badge">
+        <span class="area-dot" aria-hidden="true"></span>
+        Gudang Utama: Kebumen, Jawa Tengah
+      </div>
+    </div>
+
+    <div class="area-offices">
+      <div class="area-offices-kiri">
+        <h2 id="area-judul">Jangkauan Pengiriman</h2>
+        {% if areaCatatan %}<p class="area-lead">{{ areaCatatan }}</p>{% endif %}
+        {% if areaModa %}<p class="area-moda">{{ areaModa }}</p>{% endif %}
+        <p class="area-update">Daftar wilayah ini disusun berdasarkan data pengiriman terbaru kami dan akan terus diperbarui.</p>
+      </div>
+      <div class="area-offices-grid">
+        {% for g in areaGrup %}
+          <div class="area-office-item">
+            <h3 class="area-wilayah">{{ g.wilayah }}</h3>
+            <p class="area-daftar">{{ g.daftar }}</p>
+          </div>
+        {% endfor %}
+      </div>
     </div>
   </section>
   {% endif %}
 
   {% set artikelSemuaLini = collections.artikel | where("data.lini", slug) %}
-  {% set artikelLini = artikelSemuaLini | limit(3) %}
-  <section>
+  {% set artikelUtama = artikelSemuaLini[0] %}
+  {% set artikelSamping = artikelSemuaLini.slice(1, 4) %}
+  <section class="lini-section" aria-labelledby="artikel-judul">
     <div class="bagian-judul">
-      <h2>Artikel</h2>
-      {% if artikelSemuaLini.length > 3 %}
-        <a class="tombol-outline tombol-kecil" href="/artikel/?lini={{ slug }}">Lihat semua artikel</a>
+      <h2 id="artikel-judul">Artikel</h2>
+      {% if artikelSemuaLini.length > 4 %}
+        <a class="tombol-outline tombol-kecil" href="/artikel/?lini={{ slug }}">Lihat semua</a>
       {% endif %}
     </div>
-    {% if artikelLini.length %}
-      <div class="grid grid-3">
-        {% for a in artikelLini %}
-          {{ kartuArtikel(a) }}
-        {% endfor %}
+    {% if artikelUtama %}
+      <div class="lini-stories{% if not artikelSamping.length %} lini-stories-tunggal{% endif %}">
+        <a class="lini-story-utama" href="{{ artikelUtama.url }}">
+          <div class="lini-story-foto">
+            {{ fotoLini(artikelUtama.data.foto, artikelUtama.data.title, null) }}
+          </div>
+          <time class="lini-story-meta" datetime="{{ artikelUtama.data.tanggal | isoDate }}">{{ artikelUtama.data.tanggal | readableDate }}</time>
+          <h3>{{ artikelUtama.data.title }}</h3>
+          {% if artikelUtama.data.description %}<p>{{ artikelUtama.data.description }}</p>{% endif %}
+        </a>
+        {% if artikelSamping.length %}
+          <div class="lini-story-list">
+            {% for a in artikelSamping %}
+              <a class="lini-story-item" href="{{ a.url }}">
+                <div class="lini-story-thumb">
+                  {{ fotoLini(a.data.foto, a.data.title, null) }}
+                </div>
+                <div class="lini-story-info">
+                  <time class="lini-story-meta" datetime="{{ a.data.tanggal | isoDate }}">{{ a.data.tanggal | readableDate }}</time>
+                  <h3>{{ a.data.title }}</h3>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
     {% else %}
-      <p>Artikel untuk lini ini belum tersedia. Artikel akan ditampilkan di sini setelah dipublikasikan.</p>
+      <p class="related-kosong">Belum ada artikel untuk lini ini.</p>
     {% endif %}
   </section>
 {% endif %}

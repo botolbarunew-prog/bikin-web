@@ -1,5 +1,5 @@
 ---
-title: Roti (Menu MBG)
+title: Roti
 seoJudul: Aneka Roti Menu Makan Bergizi Gratis (MBG)
 slug: roti-menu-mbg
 lini: gizi-prima

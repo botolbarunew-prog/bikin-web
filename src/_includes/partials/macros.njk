@@ -74,13 +74,17 @@
 </a>
 {%- endmacro %}
 
-{# Kartu jenis produk di halaman lini. #}
-{% macro kartuJenis(j) -%}
+{# Kartu jenis produk di halaman lini: gaya Tokopedia/IKEA (thumbnail 56×56, judul, jumlah produk, panah kanan; tanpa deskripsi duplikat). #}
+{% macro kartuJenis(j, jumlah, fotoContoh) -%}
 <a class="kartu-teks" href="{{ j.url }}">
+  <div class="kartu-teks-thumb">
+    {{ gambar(fotoContoh, j.data.title, null) }}
+  </div>
   <div class="isi">
     <h3>{{ j.data.title }}</h3>
-    <p>{{ j.data.description }}</p>
+    {% if jumlah is defined %}<span class="badge-mono kartu-teks-jml">{{ jumlah }} produk</span>{% endif %}
   </div>
+  <span class="kartu-teks-panah" aria-hidden="true">&rarr;</span>
 </a>
 {%- endmacro %}
 

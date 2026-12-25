@@ -1,13 +1,13 @@
 ---
 layout: layouts/halaman.njk
 title: Tentang Kami
-description: Tentang Laju Official dan lini-lini usaha di bawah payung ini.
+description: Tentang Laju Official dan lini-lini usaha di bawah naungannya.
 permalink: /tentang-kami/
 ---
 
 # Tentang Kami
 
-Laju Official adalah payung dari empat lini usaha yang berbasis di Kebumen, Jawa Tengah:
+Laju Official menaungi empat lini usaha yang berbasis di Kebumen, Jawa Tengah:
 
 - **Grosir Botol** — botol plastik, toples, cup custom, dan kantong plastik untuk UMKM maupun kebutuhan grosir.
 - **Jas Hujan & Topi** — jas hujan PVC (0,18 mm & 0,25 mm), jas hujan custom, serta aneka topi seragam, pramuka, organisasi, dan aksesori.

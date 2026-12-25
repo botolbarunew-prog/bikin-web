@@ -424,12 +424,18 @@
       // Hasil pencarian (alamat .../search/...) tidak dikosongkan.
       // Tab bawah di ponsel dibuat sendiri di luar Decap: tautan biasa (alamat #/collections/...),
       // jadi berpindah halaman tidak bergantung pada komponen sidebar Decap yang tidak merespons ketukan.
+      var isLokalHost = (function () {
+        var hn = location.hostname;
+        return hn === "localhost" || hn === "127.0.0.1" || /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(hn);
+      })();
       var tabBawah = [
         { k: "lini", label: "Lini", ikon: '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>' },
         { k: "jenis", label: "Jenis", ikon: '<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.5"/>' },
         { k: "produk", label: "Produk", ikon: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/>' },
         { k: "artikel", label: "Artikel", ikon: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>' },
-        { k: "halaman", label: "Halaman", ikon: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>' }
+        isLokalHost
+          ? { k: "harga_gizi_prima_lokal", label: "Harga", ikon: '<path d="M9 3h6l-1.5 4h-3L9 3Z"/><path d="M10.5 7C7 8.5 5 11.8 5 15.5 5 19.2 7.8 21 12 21s7-1.8 7-5.5c0-3.7-2-7-5.5-8.5"/><path d="M12 10.5v7M14 12.2h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3H10"/>' }
+          : { k: "halaman", label: "Halaman", ikon: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>' }
       ];
 
       function pasangTabBawah() {
@@ -507,7 +513,8 @@
           pop.className = "popover-roda";
           pop.hidden = true;
           pop.innerHTML =
-            '<p class="popover-judul">Pengaturan Situs</p><a class="popover-kartu" href="#/collections/pengaturan/entries/site">Data perusahaan, kontak, dan WhatsApp</a>';
+            '<p class="popover-judul">Pengaturan Situs</p><a class="popover-kartu" href="#/collections/pengaturan/entries/site">Data perusahaan, kontak, dan WhatsApp</a>' +
+            (isLokalHost ? '<a class="popover-kartu" href="#/collections/halaman">Halaman (Tentang Kami, Syarat, Privasi)</a>' : '');
           bar.appendChild(pop);
         }
         var diPengaturan = location.hash.indexOf("#/collections/pengaturan") === 0;
@@ -700,12 +707,155 @@
     })();
   </script>
   <script>
-    // Di komputer sendiri (localhost), admin memakai config lokal yang menulis ke file. Di situs live tidak berubah.
-    if (location.hostname === "localhost") {
+    // Di komputer sendiri (localhost) atau jaringan WiFi lokal (LAN), admin memakai config lokal yang menulis ke file. Di situs live tidak berubah.
+    var h = location.hostname;
+    var isLokal = h === "localhost" || h === "127.0.0.1" || /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
+    if (isLokal) {
+      // Polyfill crypto.randomUUID untuk akses via IP LAN http:// (bukan secure context) agar Decap CMS tidak error
+      if (window.crypto && typeof window.crypto.randomUUID !== "function" && typeof window.crypto.getRandomValues === "function") {
+        window.crypto.randomUUID = function () {
+          return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) {
+            return (c ^ (window.crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16);
+          });
+        };
+      }
       document.querySelector('link[rel="cms-config-url"]').href = "/admin/config.local.yml";
+      // Untuk akses LAN selain localhost (mis. HP), tunda inisialisasi Decap agar bisa cek izin/login password dulu
+      var isLanIp = h !== "localhost" && h !== "127.0.0.1";
+      if (isLanIp) {
+        window.CMS_MANUAL_INIT = true;
+      }
+      // Tambahkan tombol pintas "Cetak PDF Gizi Prima" dan ikon menu lokal yang selaras hanya di mode lokal (tidak pernah muncul di situs live)
+      (function () {
+        var svgHarga = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNOSAzaDZsLTEuNSA0aC0zTDkgM1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMC41IDdDNyA4LjUgNSAxMS44IDUgMTUuNSA1IDE5LjIgNy44IDIxIDEyIDIxczctMS44IDctNS41YzAtMy43LTItNy01LjUtOC41IiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxMC41djdNMTQgMTIuMmgtMi41YTEuNSAxLjUgMCAwIDAgMCAzaDFhMS41IDEuNSAwIDAgMSAwIDNIMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=";
+        var gaya = document.createElement("style");
+        gaya.textContent =
+          '#nc-root aside a[data-testid="harga_gizi_prima_lokal"] > span{-webkit-mask-image:url("' + svgHarga + '");mask-image:url("' + svgHarga + '")}' +
+          ".btn-cetak-lokal{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#0A192F;color:#FFD60A;border:2px solid #FFD60A;padding:10px 16px;border-radius:999px;font:600 13px/1 'Instrument Sans',Arial,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(10,25,47,0.22);transition:transform .15s ease,background .15s ease}" +
+          ".btn-cetak-lokal:hover{background:#112240;transform:translateY(-1px)}" +
+          "@media (max-width:767px){.btn-cetak-lokal{bottom:76px;right:12px;padding:9px 13px;font-size:12px}}";
+        document.head.appendChild(gaya);
+        var link = document.createElement("a");
+        link.href = "/cetak-gizi-prima/";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.className = "btn-cetak-lokal";
+        link.title = "Buka halaman cetak PDF Katalog Harga Gizi Prima (lokal saja)";
+        link.textContent = "Cetak PDF Gizi Prima";
+        window.addEventListener("DOMContentLoaded", function () {
+          document.body.appendChild(link);
+        });
+        if (document.readyState !== "loading") document.body.appendChild(link);
+      })();
     }
   </script>
   <script src="https://unpkg.com/decap-cms@3.17.0/dist/decap-cms.js"></script>
+  <script>
+    // Gerbang login khusus HP / perangkat WiFi yang belum terdaftar di daftar-ip-izin.txt
+    // (PC 1, 192.168.1.5, dan 192.168.1.10 langsung lolos 200 OK tanpa tampil form login.)
+    (function () {
+      if (!window.CMS_MANUAL_INIT) return;
+      var apiUrl = "http://" + location.hostname + ":8082/api/v1";
+      var origFetch = window.fetch.bind(window);
+      var keySimpan = "laju_lan_auth";
+
+      function pasangHeaderAuth(token) {
+        window.fetch = function (input, init) {
+          var urlStr = typeof input === "string" ? input : (input && input.url) || "";
+          if (urlStr.indexOf(":8082/") !== -1 && token) {
+            init = Object.assign({}, init);
+            var h = new Headers(init.headers || {});
+            h.set("Authorization", "Basic " + token);
+            init.headers = h;
+          }
+          return origFetch(input, init);
+        };
+      }
+
+      function tesAkses(token) {
+        var hdr = { "Content-Type": "application/json" };
+        if (token) hdr["Authorization"] = "Basic " + token;
+        return origFetch(apiUrl, {
+          method: "POST",
+          headers: hdr,
+          body: JSON.stringify({ action: "info" })
+        }).then(function (r) { return r.status; }).catch(function () { return 0; });
+      }
+
+      function tampilkanLogin() {
+        var overlay = document.createElement("div");
+        overlay.id = "lan-login-overlay";
+        overlay.innerHTML =
+          '<div style="max-width:340px;width:100%;background:#fff;border:1px solid #d2d2d7;border-radius:16px;padding:24px;font-family:Instrument Sans,system-ui,sans-serif;color:#1d1d1f">' +
+          '<h2 style="margin:0 0 6px;font-size:20px;font-weight:700">Masuk Admin Lokal</h2>' +
+          '<p style="margin:0 0 18px;font-size:13px;color:#6e6e73">Perangkat ini memerlukan username &amp; password untuk mengedit konten lewat WiFi.</p>' +
+          '<form id="lan-login-form" style="display:grid;gap:12px">' +
+          '<label style="display:grid;gap:4px;font-size:13px;font-weight:600">Username<input id="lan-user" type="text" autocomplete="username" required style="height:44px;padding:0 12px;border:1px solid #d2d2d7;border-radius:8px;font-size:14px"></label>' +
+          '<label style="display:grid;gap:4px;font-size:13px;font-weight:600">Password' +
+          '<div style="position:relative;display:flex;align-items:center">' +
+          '<input id="lan-pass" type="password" autocomplete="current-password" required style="width:100%;height:44px;padding:0 44px 0 12px;border:1px solid #d2d2d7;border-radius:8px;font-size:14px">' +
+          '<button type="button" id="lan-pass-toggle" aria-label="Tampilkan password" title="Tampilkan password" style="position:absolute;right:2px;width:40px;height:40px;border:0;background:transparent;color:#6e6e73;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px">' +
+          '<svg id="lan-eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>' +
+          '</button></div></label>' +
+          '<div id="lan-login-err" style="display:none;color:#c8101e;font-size:13px;font-weight:500"></div>' +
+          '<button type="submit" style="height:44px;border:0;border-radius:8px;background:#0a192f;color:#fff;font-size:14px;font-weight:600;cursor:pointer">Masuk</button>' +
+          '</form></div>';
+        overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:#f5f5f7;display:flex;align-items:center;justify-content:center;padding:16px";
+        document.body.appendChild(overlay);
+
+        var passInput = document.getElementById("lan-pass");
+        var toggleBtn = document.getElementById("lan-pass-toggle");
+        var eyeIcon = document.getElementById("lan-eye-icon");
+        toggleBtn.addEventListener("click", function () {
+          var sembunyi = passInput.type === "password";
+          passInput.type = sembunyi ? "text" : "password";
+          toggleBtn.setAttribute("aria-label", sembunyi ? "Sembunyikan password" : "Tampilkan password");
+          toggleBtn.setAttribute("title", sembunyi ? "Sembunyikan password" : "Tampilkan password");
+          eyeIcon.innerHTML = sembunyi
+            ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.5 0-10-7-10-7a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>'
+            : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>';
+        });
+
+        document.getElementById("lan-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var u = document.getElementById("lan-user").value.trim();
+          var p = document.getElementById("lan-pass").value;
+          var err = document.getElementById("lan-login-err");
+          var tok = btoa(u + ":" + p);
+          err.style.display = "none";
+          tesAkses(tok).then(function (status) {
+            if (status === 200) {
+              try { sessionStorage.setItem(keySimpan, tok); } catch (ex) {}
+              pasangHeaderAuth(tok);
+              overlay.remove();
+              window.CMS.init();
+            } else if (status === 401) {
+              err.textContent = "Username atau password salah.";
+              err.style.display = "block";
+            } else {
+              err.textContent = "Gagal terhubung ke server admin (port 8082).";
+              err.style.display = "block";
+            }
+          });
+        });
+      }
+
+      var saved = "";
+      try { saved = sessionStorage.getItem(keySimpan) || ""; } catch (ex) {}
+      tesAkses(saved).then(function (status) {
+        if (status === 200) {
+          if (saved) pasangHeaderAuth(saved);
+          window.CMS.init();
+        } else if (status === 401) {
+          if (document.body) tampilkanLogin();
+          else window.addEventListener("DOMContentLoaded", tampilkanLogin);
+        } else {
+          // Fallback jika server tidak terjangkau
+          window.CMS.init();
+        }
+      });
+    })();
+  </script>
   <script>
     // Pratinjau memakai gaya situs, supaya isi terlihat seperti di halaman sebenarnya
     CMS.registerPreviewStyle('/assets/css/style.css');

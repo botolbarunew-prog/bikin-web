@@ -29,7 +29,7 @@ layout: layouts/base.njk
 <section>
   <div class="bagian-judul">
     <h2>Produk</h2>
-    <a class="tombol-outline tombol-kecil" href="/katalog/?lini={{ lini }}&jenis={{ slug }}">Filter di Katalog</a>
+    <a class="tombol-outline tombol-kecil" href="/katalog/?lini={{ lini }}&jenis={{ slug }}">Lihat di katalog</a>
   </div>
   {% if produkJenis.length %}
     <div class="grid katalog-grid" data-katalog-grid>
@@ -42,7 +42,7 @@ layout: layouts/base.njk
     <nav class="katalog-paginasi" aria-label="Halaman produk {{ title }}" data-katalog-paginasi hidden></nav>
     <script src="/assets/js/katalog.js" defer></script>
   {% else %}
-    <p>Produk untuk jenis ini sedang disiapkan. Silakan hubungi kami untuk informasi terbaru.</p>
+    <p class="related-kosong">Belum ada produk untuk jenis ini.</p>
   {% endif %}
 </section>
 
@@ -52,7 +52,7 @@ layout: layouts/base.njk
   <div class="bagian-judul">
     <h2>Artikel</h2>
     {% if artikelSemuaJenis.length > 3 %}
-      <a class="tombol-outline tombol-kecil" href="/artikel/?lini={{ lini }}">Lihat semua artikel</a>
+      <a class="tombol-outline tombol-kecil" href="/artikel/?lini={{ lini }}">Lihat semua</a>
     {% endif %}
   </div>
   {% if artikelJenis.length %}

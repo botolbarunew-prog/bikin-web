@@ -102,7 +102,11 @@
     if (badge) {
       var aktif = !!(state.lini || state.jenis);
       badge.hidden = !aktif;
-      badge.textContent = aktif ? (labelMap[state.lini + "|" + state.jenis] || "Aktif") : "";
+      badge.textContent = !aktif
+        ? ""
+        : state.jenis
+          ? (labelMap[state.lini + "|" + state.jenis] || "Aktif")
+          : (labelLiniMap[state.lini] || "Aktif");
     }
   }
 
