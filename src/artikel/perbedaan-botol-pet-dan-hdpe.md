@@ -11,6 +11,9 @@ produkTerkait:
   - botol-cantik
   - agro-hdpe
   - botol-juice
+foto: /assets/uploads/artikel-perbedaan-botol-pet-dan-hdpe.png
+sumberFoto: Polina Tankilevitch / Pexels (diedit)
+sumberFotoUrl: https://www.pexels.com/photo/plastic-bottles-on-the-glass-shelf-5719837/
 ---
 Kalau Anda mencari botol untuk kemasan cairan, dua bahan yang paling sering muncul adalah PET dan HDPE. Keduanya sama-sama plastik, tapi cara kerjanya berbeda, dan pilihan yang tepat tergantung pada apa yang akan Anda kemas.
 

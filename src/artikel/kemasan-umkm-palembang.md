@@ -12,6 +12,9 @@ produkTerkait:
   - toples-kue-bulat
   - toples-tabung-tebal
   - botol-cantik
+foto: /assets/uploads/artikel-kemasan-umkm-palembang.jpg
+sumberFoto: TIVASEE / Pexels
+sumberFotoUrl: https://www.pexels.com/photo/colorful-preserved-vegetables-in-kitchen-setting-33984942/
 ---
 Pempek, kerupuk kemplang, dan kue basah sama-sama mudah berubah rasa kalau kemasannya tidak rapat. Banyak pelaku usaha di Palembang sudah tahu hal ini, tapi tidak selalu tahu kemasan mana yang paling pas untuk produknya.
 

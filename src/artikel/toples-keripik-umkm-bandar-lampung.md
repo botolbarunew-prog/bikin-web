@@ -12,6 +12,9 @@ produkTerkait:
   - toples-tabung-tebal
   - toples-sambal
   - toples-kue-bulat
+foto: /assets/uploads/artikel-toples-keripik-umkm-bandar-lampung.jpg
+sumberFoto: Mateusz Feliksik / Pexels
+sumberFotoUrl: https://www.pexels.com/photo/coffee-beans-in-a-glass-jar-13427971/
 ---
 Keripik pisang yang renyah bisa melempem dalam satu malam kalau tutup kemasannya tidak rapat. Begitu juga kopi bubuk, yang aromanya cepat hilang kalau sering terbuka. Di Bandar Lampung, banyak pelaku usaha sudah merasakan hal ini, dan pilihan toples sering jadi keputusan yang paling menentukan.
 

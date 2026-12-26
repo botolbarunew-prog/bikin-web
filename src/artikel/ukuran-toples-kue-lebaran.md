@@ -10,6 +10,9 @@ tanggal: 2026-10-19
 produkTerkait:
   - toples-kue-bulat
   - toples-tabung-tebal
+foto: /assets/uploads/artikel-ukuran-toples-kue-lebaran.jpg
+sumberFoto: Alina Skazka / Pexels
+sumberFotoUrl: https://www.pexels.com/photo/cookies-in-containers-14939902/
 ---
 Menjelang lebaran, banyak orang mulai menyiapkan toples kue untuk keluarga dan tamu. Pertanyaan yang sering muncul adalah sederhana: pakai toples yang kecil atau yang besar? Jawabannya bergantung pada cara Anda menyajikan kue.
 

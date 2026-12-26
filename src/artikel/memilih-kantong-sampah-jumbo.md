@@ -9,6 +9,9 @@ description: Kapan kantong sampah jumbo dibutuhkan, dan cara memilih ukuran sert
 tanggal: 2026-10-19
 produkTerkait:
   - kantong-sampah-jumbo
+foto: /assets/uploads/artikel-memilih-kantong-sampah-jumbo.png
+sumberFoto: Sven Brandsma / Unsplash (diedit)
+sumberFotoUrl: https://unsplash.com/photos/black-plastic-bag-beside-white-wall-N1iA4RykxtI
 ---
 Kantong sampah jumbo biasanya dipakai ketika volume sampah sudah terlalu banyak untuk kantong biasa. Rumah dengan banyak anggota keluarga, tempat usaha, dan acara besar sering membutuhkannya.
 

@@ -18,7 +18,7 @@ layout: layouts/base.njk
 {{ {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": title + " — " + site.nama,
+  "name": title + " - " + site.nama,
   "description": description,
   "provider": {"@type": "Organization", "name": site.nama, "url": siteUrl + "/"},
   "areaServed": areaServed
@@ -155,8 +155,24 @@ layout: layouts/base.njk
   </section>
 
   {% if areaGrup and areaGrup.length %}
+  {% set wilayahGabung = "" %}
+  {% set daftarGabung = "" %}
+  {% for g in areaGrup %}
+    {% set wilayahGabung = wilayahGabung + " " + (g.wilayah | lower) %}
+    {% set daftarGabung = daftarGabung + " " + (g.wilayah | lower) + " " + (g.daftar | lower) %}
+  {% endfor %}
+  {% set adaCilacap = "cilacap" in daftarGabung %}
+  {% set adaBanyumas = "banyumas" in daftarGabung or "purwokerto" in daftarGabung %}
+  {% set adaPurbalingga = "purbalingga" in daftarGabung %}
+  {% set adaBanjarnegara = "banjarnegara" in daftarGabung %}
+  {% set adaWonosobo = "wonosobo" in daftarGabung %}
+  {% set adaMagelang = "magelang" in daftarGabung %}
+  {% set adaPurworejo = "purworejo" in daftarGabung %}
+  {% set adaDiyLokal = "yogyakarta" in daftarGabung or "jogja" in daftarGabung or "diy" in daftarGabung or "bantul" in daftarGabung or "sleman" in daftarGabung %}
+  {% set jmlKotaLokal = (1 if adaCilacap else 0) + (1 if adaBanyumas else 0) + (1 if adaPurbalingga else 0) + (1 if adaBanjarnegara else 0) + (1 if adaWonosobo else 0) + (1 if adaMagelang else 0) + (1 if adaPurworejo else 0) + (1 if adaDiyLokal else 0) %}
+  {% set bisaZoom = jmlKotaLokal >= 2 %}
   <section class="lini-section area-pengiriman" aria-labelledby="area-judul">
-    <div class="area-peta" role="img" aria-label="Peta jangkauan pengiriman dari Kebumen ke seluruh Indonesia">
+    <div class="area-peta{% if bisaZoom %} bisa-zoom{% endif %}" role="img" aria-label="Peta jangkauan pengiriman dari Kebumen ke seluruh Indonesia">
       <svg viewBox="0 0 960 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <!-- Garis grid latar sangat halus -->
         <defs>
@@ -166,7 +182,7 @@ layout: layouts/base.njk
         </defs>
         <rect width="960" height="260" fill="url(#peta-grid-{{ slug }})"/>
         <!-- Siluet minimalis kepulauan Indonesia -->
-        <g fill="#CBD5E1" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round">
+        <g class="area-pulau-g" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round">
           <!-- Sumatra -->
           <path d="M88,46 L112,56 L142,88 L178,118 L222,148 L246,168 L236,182 L208,166 L172,140 L132,108 L98,74 Z"/>
           <!-- Jawa -->
@@ -185,29 +201,144 @@ layout: layouts/base.njk
           <!-- Papua -->
           <path d="M694,92 L744,82 L796,94 L848,114 L880,136 L868,158 L822,154 L782,140 L740,132 L704,118 Z"/>
         </g>
-        <!-- Garis rute halus dari Kebumen ke pulau tujuan (hanya untuk lini nasional) -->
-        {% if slug != "gizi-prima" %}
-          <g fill="none" stroke="#0A192F" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28">
-            <path d="M322,194 Q240,145 186,142"/>
-            <path d="M322,194 Q355,140 384,118"/>
-            <path d="M322,194 Q385,172 444,200"/>
-            <path d="M322,194 Q410,132 504,118"/>
-          </g>
-          <circle cx="186" cy="142" r="4" fill="#0A192F" opacity="0.55"/>
-          <circle cx="384" cy="118" r="4" fill="#0A192F" opacity="0.55"/>
-          <circle cx="444" cy="200" r="4" fill="#0A192F" opacity="0.55"/>
-          <circle cx="504" cy="118" r="4" fill="#0A192F" opacity="0.55"/>
+        <!-- Garis rute & titik tujuan dinamis mengikuti data areaGrup tiap lini -->
+        {% set adaSumatra = "sumatra" in wilayahGabung or "sumatera" in wilayahGabung %}
+        {% set adaKalimantan = "kalimantan" in wilayahGabung %}
+        {% set adaBali = "bali" in wilayahGabung or "nusa tenggara" in wilayahGabung %}
+        {% set adaSulawesi = "sulawesi" in wilayahGabung %}
+        {% set adaMaluku = "maluku" in wilayahGabung %}
+        {% set adaPapua = "papua" in wilayahGabung %}
+        {% set adaDiy = "yogyakarta" in wilayahGabung or "jogja" in wilayahGabung or "diy" in wilayahGabung %}
+        <g fill="none" stroke="#0A192F" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28">
+          {% if adaSumatra %}<path d="M322,194 Q240,145 186,142"/>{% endif %}
+          {% if adaKalimantan %}<path d="M322,194 Q355,140 384,118"/>{% endif %}
+          {% if adaBali %}<path d="M322,194 Q385,172 444,200"/>{% endif %}
+          {% if adaSulawesi %}<path d="M322,194 Q410,132 504,118"/>{% endif %}
+          {% if adaMaluku %}<path d="M322,194 Q470,120 616,118"/>{% endif %}
+          {% if adaPapua %}<path d="M322,194 Q550,108 780,124"/>{% endif %}
+        </g>
+        {% if adaSumatra %}<circle cx="186" cy="142" r="4" fill="#0A192F" opacity="0.6"/>{% endif %}
+        {% if adaKalimantan %}<circle cx="384" cy="118" r="4" fill="#0A192F" opacity="0.6"/>{% endif %}
+        {% if adaBali %}<circle cx="444" cy="200" r="4" fill="#0A192F" opacity="0.6"/>{% endif %}
+        {% if adaSulawesi %}<circle cx="504" cy="118" r="4" fill="#0A192F" opacity="0.6"/>{% endif %}
+        {% if adaMaluku %}<circle cx="616" cy="118" r="4" fill="#0A192F" opacity="0.6"/>{% endif %}
+        {% if adaPapua %}<circle cx="780" cy="124" r="4" fill="#0A192F" opacity="0.6"/>{% endif %}
+        {% if adaDiy and not (adaSumatra or adaKalimantan or adaBali or adaSulawesi or adaMaluku or adaPapua) %}
+          <circle class="area-diy-ring" cx="342" cy="197" r="3.5" fill="#0A192F" opacity="0.6"/>
         {% endif %}
-        <!-- Lingkaran jangkauan & pin utama Kebumen -->
-        <circle cx="322" cy="194" r="16" fill="#FFD60A" opacity="0.35"/>
-        <path d="M322,194 C312,182 308,174 308,167 A14,14 0 1,1 336,167 C336,174 332,182 322,194 Z" fill="#0A192F"/>
-        <circle cx="322" cy="167" r="5" fill="#FFD60A"/>
+        <!-- Titik & garis hubung kabupaten Jateng Selatan & DIY (tampil rapi saat peta di-zoom) -->
+        {% if bisaZoom %}
+        <g class="area-kota-lokal" aria-hidden="true">
+          <!-- Garis penghubung tipis dari Kebumen ke tiap kabupaten -->
+          <g fill="none" stroke="#0A192F" stroke-width="0.35" stroke-dasharray="1.1 1.1" opacity="0.32">
+            {% if adaCilacap %}<line x1="322" y1="198.2" x2="293" y2="197"/>{% endif %}
+            {% if adaBanyumas %}<line x1="322" y1="198.2" x2="301" y2="194"/>{% endif %}
+            {% if adaPurbalingga %}<line x1="322" y1="198.2" x2="309" y2="191"/>{% endif %}
+            {% if adaBanjarnegara %}<line x1="322" y1="198.2" x2="318" y2="191.5"/>{% endif %}
+            {% if adaWonosobo %}<line x1="322" y1="198.2" x2="329" y2="192.8"/>{% endif %}
+            {% if adaMagelang %}<line x1="322" y1="198.2" x2="340" y2="194.2"/>{% endif %}
+            {% if adaPurworejo %}<line x1="322" y1="198.2" x2="334" y2="199.2"/>{% endif %}
+            {% if adaDiyLokal %}<line x1="322" y1="198.2" x2="348" y2="200.5"/>{% endif %}
+          </g>
+          {% if adaCilacap %}<circle cx="293" cy="197" r="1.05" fill="#0A192F"/><text x="293" y="200.2" text-anchor="middle" font-size="1.7" font-weight="600" fill="#0A192F">Cilacap</text>{% endif %}
+          {% if adaBanyumas %}<circle cx="301" cy="194" r="1.05" fill="#0A192F"/><text x="299.5" y="191.4" text-anchor="middle" font-size="1.7" font-weight="600" fill="#0A192F">Banyumas</text>{% endif %}
+          {% if adaPurbalingga %}<circle cx="309" cy="191" r="1.05" fill="#0A192F"/><text x="307.5" y="188.4" text-anchor="middle" font-size="1.65" font-weight="600" fill="#0A192F">Purbalingga</text>{% endif %}
+          {% if adaBanjarnegara %}<circle cx="318" cy="191.5" r="1.05" fill="#0A192F"/><text x="319.5" y="188.9" text-anchor="middle" font-size="1.65" font-weight="600" fill="#0A192F">Banjarnegara</text>{% endif %}
+          {% if adaWonosobo %}<circle cx="329" cy="192.8" r="1.05" fill="#0A192F"/><text x="331" y="190.2" text-anchor="middle" font-size="1.65" font-weight="600" fill="#0A192F">Wonosobo</text>{% endif %}
+          {% if adaMagelang %}<circle cx="340" cy="194.2" r="1.05" fill="#0A192F"/><text x="342.5" y="191.5" text-anchor="middle" font-size="1.7" font-weight="600" fill="#0A192F">Magelang</text>{% endif %}
+          {% if adaPurworejo %}<circle cx="334" cy="199.2" r="1.05" fill="#0A192F"/><text x="334.5" y="202.5" text-anchor="middle" font-size="1.7" font-weight="600" fill="#0A192F">Purworejo</text>{% endif %}
+          {% if adaDiyLokal %}<circle cx="348" cy="200.5" r="1.05" fill="#0A192F"/><text x="348.5" y="203.7" text-anchor="middle" font-size="1.7" font-weight="600" fill="#0A192F">DIY</text>{% endif %}
+          <!-- Titik gudang utama Kebumen versi zoom (navy + kuning agar menonjol tapi tidak menutupi kota lain) -->
+          <circle cx="322" cy="198.2" r="2.6" fill="#FFD60A" opacity="0.45"/>
+          <circle cx="322" cy="198.2" r="1.4" fill="#0A192F" stroke="#FFD60A" stroke-width="0.6"/>
+          <text x="322" y="202.7" text-anchor="middle" font-size="1.85" font-weight="700" fill="#0A192F">Kebumen</text>
+        </g>
+        {% endif %}
+        <!-- Lingkaran jangkauan & pin utama Kebumen (tampil di mode Indonesia penuh) -->
+        <circle class="area-pin-glow" cx="322" cy="194" r="16" fill="#FFD60A" opacity="0.35"/>
+        <path class="area-pin-utama" d="M322,194 C312,182 308,174 308,167 A14,14 0 1,1 336,167 C336,174 332,182 322,194 Z" fill="#0A192F"/>
+        <circle class="area-pin-tengah" cx="322" cy="167" r="5" fill="#FFD60A"/>
       </svg>
+      {% if bisaZoom %}
+      <div class="area-zoom-ctrl" role="group" aria-label="Kontrol zoom peta">
+        <button type="button" class="area-zoom-btn" data-zoom="in" aria-label="Perbesar peta" title="Perbesar">+</button>
+        <button type="button" class="area-zoom-btn" data-zoom="out" aria-label="Perkecil peta" title="Perkecil" disabled>&minus;</button>
+        <button type="button" class="area-zoom-btn area-zoom-reset" data-zoom="reset" aria-label="Reset peta" title="Reset" hidden>↺</button>
+      </div>
+      {% endif %}
       <div class="area-peta-badge">
         <span class="area-dot" aria-hidden="true"></span>
         Gudang Utama: Kebumen, Jawa Tengah
       </div>
     </div>
+    {% if bisaZoom %}
+    <script>
+      (function () {
+        var box = document.querySelector(".area-peta.bisa-zoom");
+        if (!box) return;
+        var svg = box.querySelector("svg");
+        var btnIn = box.querySelector('[data-zoom="in"]');
+        var btnOut = box.querySelector('[data-zoom="out"]');
+        var btnReset = box.querySelector('[data-zoom="reset"]');
+        if (!svg || !btnIn || !btnOut || !btnReset) return;
+
+        var levels = [
+          [0, 0, 960, 260],
+          [220, 148, 250, 82],
+          [270, 176, 102, 38]
+        ];
+        var idx = 0;
+        var cur = levels[0].slice();
+        var raf = null;
+
+        function animateTo(target) {
+          if (raf) cancelAnimationFrame(raf);
+          var start = cur.slice();
+          var t0 = performance.now();
+          var dur = 320;
+          function step(now) {
+            var p = Math.min(1, (now - t0) / dur);
+            var e = 1 - Math.pow(1 - p, 3);
+            cur = [
+              start[0] + (target[0] - start[0]) * e,
+              start[1] + (target[1] - start[1]) * e,
+              start[2] + (target[2] - start[2]) * e,
+              start[3] + (target[3] - start[3]) * e
+            ];
+            svg.setAttribute("viewBox", cur.map(function (n) { return n.toFixed(1); }).join(" "));
+            if (p < 1) raf = requestAnimationFrame(step);
+          }
+          raf = requestAnimationFrame(step);
+        }
+
+        function setLevel(next) {
+          idx = Math.max(0, Math.min(levels.length - 1, next));
+          animateTo(levels[idx]);
+          box.classList.toggle("is-zoomed", idx >= 2);
+          box.classList.toggle("is-max-zoom", idx >= levels.length - 1);
+          btnIn.disabled = idx >= levels.length - 1;
+          btnOut.disabled = idx <= 0;
+          btnReset.hidden = idx === 0;
+        }
+
+        btnIn.addEventListener("click", function () { setLevel(idx + 1); });
+        btnOut.addEventListener("click", function () { setLevel(idx - 1); });
+        btnReset.addEventListener("click", function () { setLevel(0); });
+
+        // Klik/ketuk langsung pada area peta untuk zoom bertahap (0 -> 1 -> 2 -> 0)
+        svg.addEventListener("click", function () {
+          setLevel(idx >= levels.length - 1 ? 0 : idx + 1);
+        });
+
+        // Scroll zoom hanya dengan Ctrl + scroll agar tidak mengganggu scroll halaman biasa
+        box.addEventListener("wheel", function (e) {
+          if (!e.ctrlKey && !e.metaKey) return;
+          e.preventDefault();
+          setLevel(idx + (e.deltaY < 0 ? 1 : -1));
+        }, { passive: false });
+      })();
+    </script>
+    {% endif %}
 
     <div class="area-offices">
       <div class="area-offices-kiri">

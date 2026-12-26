@@ -12,6 +12,9 @@ produkTerkait:
   - jerigen-madu
   - botol-juice
   - botol-almond
+foto: /assets/uploads/artikel-botol-madu-juice-jambi.jpg
+sumberFoto: Nha Mat / Pexels
+sumberFotoUrl: https://www.pexels.com/photo/two-glass-bottles-and-jar-with-honey-on-white-table-9105961/
 ---
 Madu hutan dan minuman segar punya kebutuhan kemasan yang berbeda. Madu kental butuh wadah yang kuat dan mudah dituang, sedangkan juice dan jamu perlu botol yang menarik dilihat dan rapat saat dibawa. Memilih kemasan yang tepat sejak awal bisa mengurangi tumpahan dan keluhan pembeli.
 

@@ -59,7 +59,13 @@ collections:
       - {label: "Slug (URL)", name: slug, widget: hidden, required: false}
       - {label: "Urutan tampil", name: urutan, widget: number, value_type: int, default: 99, hint: "1 = paling depan"}
       - {label: "Deskripsi singkat", name: description, widget: text, hint: "Dipakai untuk SEO dan kartu"}
-      - {label: "Gambar lini (opsional)", name: gambar, widget: image, required: false}
+      - {label: "Gambar lini (utama / SEO)", name: gambar, widget: image, required: false}
+      - label: "Gambar rotasi beranda (maks. 3, ganti tiap 7 hari)"
+        name: gambarRotasi
+        widget: list
+        required: false
+        max: 3
+        field: {label: "Gambar", name: gambar, widget: image}
       - {label: "Pesan WA default untuk lini ini", name: pesanWa, widget: text}
       - {label: "Status", name: status, widget: select, options: [aktif, segera], default: segera}
       - {label: "Tampilan (jangan diubah)", name: tampilan, widget: hidden, required: false}
@@ -175,10 +181,12 @@ collections:
       - {label: "Lintas lini", name: lintas, widget: hidden, default: false, required: false}
       - {label: "Deskripsi SEO", name: description, widget: text, hint: "Ringkasan singkat untuk mesin pencari"}
       - {label: "Tanggal terbit", name: tanggal, widget: datetime, date_format: "YYYY-MM-DD", time_format: false}
-      - {label: "Tanggal diperbarui (opsional)", name: updatedDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false}
-      - {label: "Penulis", name: author, widget: string, required: false, hint: "Kosongkan untuk memakai penulis default"}
-      - {label: "Peran penulis", name: authorRole, widget: string, required: false, hint: "Kosongkan untuk memakai peran default"}
-      - {label: "Foto sampul (opsional)", name: foto, widget: image, required: false}
+      - {label: "Tanggal diperbarui", name: updatedDate, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false}
+      - {label: "Penulis", name: author, widget: select, options: ["Admin", "D. Wulan Z.", "Mutiara S.", "Nadia R. S.", "Sulis T. N."], default: "Admin", required: false}
+      - {label: "Peran penulis", name: authorRole, widget: select, options: ["Tim Redaksi", "Tim Pemasaran", "Kontributor"], default: "Tim Redaksi", required: false}
+      - {label: "Foto sampul", name: foto, widget: image, required: false}
+      - {label: "Sumber foto", name: sumberFoto, widget: string, required: false, hint: "Contoh: Amar Preciado / Pexels"}
+      - {label: "Link sumber foto", name: sumberFotoUrl, widget: string, required: false, hint: "URL halaman foto asli"}
       - {label: "Produk yang dibahas", name: produkTerkait, widget: relation, multiple: true, required: false, collection: produk, search_fields: [title], value_field: slug, display_fields: [title]}
       - {label: "Isi artikel", name: body, widget: markdown}
 

@@ -11,8 +11,11 @@ produkTerkait:
   - cup-datar-5gr
   - cup-datar-7gr
   - cup-datar-18oz-8gr
+foto: /assets/uploads/artikel-cara-pesan-cup-custom-dengan-sablon.jpg
+sumberFoto: Julia Filirovska / Pexels
+sumberFotoUrl: https://www.pexels.com/photo/close-up-of-colorful-drinks-in-plastic-cups-8250376/
 ---
-Cup custom dengan sablon sering dipakai untuk minuman, usaha kopi, atau acara yang butuh identitas. Prosesnya tidak rumit, tapi ada beberapa hal yang sebaiknya disiapkan sebelum memesan supaya hasilnya sesuai harapan.
+Cup *custom* dengan sablon sering dipakai untuk minuman, usaha kopi, atau acara yang butuh identitas. Prosesnya tidak rumit, tapi ada beberapa hal yang sebaiknya disiapkan sebelum memesan supaya hasilnya sesuai harapan.
 
 ## Pilih ukuran cup dulu
 
@@ -28,7 +31,7 @@ Cup ini bisa disablon di bagian depan dan belakang. Bagian depan biasanya berisi
 
 ## Minimal pesanan
 
-Pesanan custom dimulai dari 500 pcs. Angka ini membantu proses produksi tetap efisien, jadi sebaiknya dihitung sejak awal, terutama kalau Anda ingin membagi pesanan untuk beberapa kebutuhan.
+Pesanan *custom* dimulai dari 500 pcs. Angka ini membantu proses produksi tetap efisien, jadi sebaiknya dihitung sejak awal, terutama kalau Anda ingin membagi pesanan untuk beberapa kebutuhan.
 
 ## Hal yang perlu ditanyakan sebelum pesan
 

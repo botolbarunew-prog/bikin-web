@@ -174,7 +174,7 @@
 {# Kartu lini untuk pratinjau yang berjalan di beranda. Tidak bisa diklik, hanya tampilan. #}
 {% macro kartuLiniPratinjau(l) -%}
 <div class="lini-kartu">
-  <div class="foto">{{ gambar(l.data.gambar, l.data.title, null) }}</div>
+  <div class="foto"{% if l.data.gambarRotasi and l.data.gambarRotasi.length > 1 %} data-rotasi='{{ l.data.gambarRotasi | dump | safe }}'{% endif %}>{{ gambar(l.data.gambar, l.data.title, null) }}</div>
   <h3>{{ l.data.title }}</h3>
   <p>{{ l.data.description }}</p>
 </div>

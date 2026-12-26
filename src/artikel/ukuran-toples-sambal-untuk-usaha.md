@@ -9,6 +9,9 @@ description: Cara memilih ukuran toples sambal 150, 200, 250, atau 350 gram untu
 tanggal: 2026-10-19
 produkTerkait:
   - toples-sambal
+foto: /assets/uploads/artikel-ukuran-toples-sambal-untuk-usaha.jpg
+sumberFoto: Giovanna Kamimura / Pexels
+sumberFotoUrl: https://www.pexels.com/photo/three-jars-with-red-sauces-25003519/
 ---
 Usaha sambal rumahan sering dimulai dari satu jenis sambal dan satu ukuran kemasan. Setelah berjalan, biasanya mulai muncul pertanyaan baru: apakah ukuran itu masih pas untuk pembeli, atau perlu ada pilihan lain?
 
