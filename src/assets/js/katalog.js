@@ -138,8 +138,12 @@
     return span;
   }
 
+  var mqSempit = window.matchMedia ? window.matchMedia("(max-width: 560px)") : null;
+  var totalHalTerakhir = 1;
+
   function renderPaginasi(totalHal) {
     if (!paginasi) return;
+    totalHalTerakhir = totalHal;
     paginasi.innerHTML = "";
     if (totalHal <= 1) {
       paginasi.hidden = true;
@@ -148,9 +152,20 @@
     paginasi.hidden = false;
     paginasi.appendChild(buatTombol("‹", state.hal - 1, false, state.hal <= 1, "Halaman sebelumnya"));
 
-    // Aturan global: <= 7 halaman tampil semua; > 7 pakai ellipsis (maks. 5-7 angka terlihat).
+    // Aturan global responsif: layar sempit (<=560px) pakai batas <=5 halaman & elipsis ringkas agar tetap 1 baris.
+    var sempit = mqSempit ? mqSempit.matches : window.innerWidth <= 560;
     var angka = [];
-    if (totalHal <= 7) {
+    if (sempit) {
+      if (totalHal <= 5) {
+        for (var m = 1; m <= totalHal; m++) angka.push(m);
+      } else if (state.hal <= 2) {
+        angka = [1, 2, "...", totalHal];
+      } else if (state.hal >= totalHal - 1) {
+        angka = [1, "...", totalHal - 1, totalHal];
+      } else {
+        angka = [1, "...", state.hal, "...", totalHal];
+      }
+    } else if (totalHal <= 7) {
       for (var i = 1; i <= totalHal; i++) angka.push(i);
     } else {
       angka.push(1);
@@ -170,6 +185,12 @@
     });
 
     paginasi.appendChild(buatTombol("›", state.hal + 1, false, state.hal >= totalHal, "Halaman berikutnya"));
+  }
+
+  if (mqSempit) {
+    var onSempitChange = function () { renderPaginasi(totalHalTerakhir); };
+    if (mqSempit.addEventListener) mqSempit.addEventListener("change", onSempitChange);
+    else if (mqSempit.addListener) mqSempit.addListener(onSempitChange);
   }
 
   function render(scrollKeAtas) {
