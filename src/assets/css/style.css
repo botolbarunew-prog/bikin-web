@@ -190,8 +190,12 @@ main.wrap:not(:has(.hero)) { padding-bottom: var(--sp-9); }
 
 .menu-check:checked ~ .site-nav { display: flex; }
 
-/* Scroll halaman dikunci saat menu terbuka; tombol WA disembunyikan agar tidak menutupi menu */
-body:has(.menu-check:checked) { overflow: hidden; }
+/* Scroll halaman dikunci penuh di html & body saat menu terbuka (Android Chrome & iOS Safari); tombol WA disembunyikan */
+html:has(.menu-check:checked),
+body:has(.menu-check:checked) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 body:has(.menu-check:checked) .wa-float { display: none; }
 
 .site-header .brand { position: relative; z-index: 1000; }
@@ -203,8 +207,11 @@ body:has(.menu-check:checked) .wa-float { display: none; }
    Hanya daftar menu (.menu-isi) yang digulir. Scrollbar-nya berhenti di atas tombol Hubungi Kami */
 html:not(.menu-lebar) .site-nav {
   top: 64px;
+  bottom: 0;
+  height: calc(100dvh - 64px);
   padding-top: 0;
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 html:not(.menu-lebar) .menu-isi {
@@ -215,6 +222,8 @@ html:not(.menu-lebar) .menu-isi {
   margin: 0 calc(-1 * var(--sp-4));
   padding: 0 var(--sp-4);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 html:not(.menu-lebar) .menu-isi > * { flex-shrink: 0; }
