@@ -59,7 +59,7 @@ module.exports = function (eleventyConfig) {
             name: daftar
             widget: list
             label_singular: "Harga produk"
-            summary: "{{fields.produk}} — {{fields.harga}}"
+            summary: "{{fields.produk}} - {{fields.harga}}"
             fields:
               - {label: "Produk", name: produk, widget: relation, collection: produk, search_fields: [title], value_field: slug, display_fields: [title]}
               - {label: "Harga / Keterangan", name: harga, widget: string}
